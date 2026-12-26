@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Graham Family Tree — Jaxyn's Roots</title>
+<meta name="description" content="A family history for Jaxyn: the Graham, Nelson, McCord, Warren, Shelleman, Walters, Hoffman, and Calvert lines, from Crawford County, Pennsylvania, to San Diego, with sources and honest labels for what is known, probable, remembered, and still a mystery. Living relatives are shown by name only.">
+<style>
+:root{
+  --paper:#f7f1e3; --paper2:#efe4cd; --ink:#3b2f23; --muted:#7a6a55;
+  --accent:#8a5a2b; --accent2:#5d7247; --card:#fffdf7; --line:#c9b48c;
+  --confirmed:#4c6b3c; --probable:#9a6b1f; --remembered:#5b5f97; --unknown:#8a7a63;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:Georgia,'Iowan Old Style','Times New Roman',serif;line-height:1.55}
+a{color:var(--accent)}
+header.hero{padding:3.2rem 1.2rem 2rem;text-align:center;
+  background:radial-gradient(ellipse at 50% -20%,#fff8e8 0%,var(--paper) 65%);
+  border-bottom:3px double var(--line)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:.35rem 0 .4rem;font-weight:600}
+.hero p{max-width:44rem;margin:.4rem auto;color:#55452f}
+.rule{width:9rem;height:0;border-top:1px solid var(--line);margin:1.1rem auto;position:relative}
+.rule::after{content:"❦";position:absolute;top:-.85rem;left:50%;transform:translateX(-50%);
+  background:transparent;color:var(--accent);padding:0 .4rem}
+nav{position:sticky;top:0;z-index:20;background:rgba(247,241,227,.95);
+  border-bottom:1px solid var(--line);padding:.55rem 1rem;text-align:center;
+  font-size:.92rem;backdrop-filter:blur(4px)}
+nav a{margin:0 .65rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav a:hover{text-decoration:underline}
+main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+section{margin:2.6rem 0}
+h2{font-size:1.7rem;border-bottom:1px solid var(--line);padding-bottom:.35rem;font-weight:600}
+h3{font-size:1.2rem;margin:1.4rem 0 .4rem}
+.note{background:var(--paper2);border:1px solid var(--line);border-radius:.6rem;
+  padding:.9rem 1.1rem;font-size:.95rem}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.stamp{display:inline-block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+  border:1.5px solid;border-radius:.3rem;padding:.08rem .45rem;font-weight:700;
+  font-family:Helvetica,Arial,sans-serif;vertical-align:middle}
+.stamp.confirmed{color:var(--confirmed);border-color:var(--confirmed)}
+.stamp.probable{color:var(--probable);border-color:var(--probable)}
+.stamp.remembered{color:var(--remembered);border-color:var(--remembered)}
+.stamp.unknown{color:var(--unknown);border-color:var(--unknown)}
+/* ---- pedigree ---- */
+.tree-wrap{overflow-x:auto;padding:1rem .2rem 1.4rem;
+  background:linear-gradient(var(--card),#fbf5e6);border:1px solid var(--line);border-radius:.8rem}
+.tree{display:flex;align-items:center;min-width:min-content;padding:.4rem}
+.node{display:flex;align-items:center}
+.parents{display:flex;flex-direction:column;justify-content:center;gap:.9rem;
+  margin-left:2.1rem;position:relative}
+.parents::before{content:"";position:absolute;left:-2.1rem;top:50%;width:2.1rem;
+  border-top:2px solid var(--line)}
+.parents>.node{position:relative}
+.parents>.node::before{content:"";position:absolute;left:-2.1rem;top:50%;width:2.1rem;
+  border-top:2px solid var(--line)}
+.parents>.node::after{content:"";position:absolute;left:-2.1rem;width:0;
+  border-left:2px solid var(--line)}
+.parents>.node:first-child::after{top:50%;height:calc(50% + .45rem)}
+.parents>.node:last-child::after{bottom:50%;height:calc(50% + .45rem)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;
+  padding:.55rem .8rem;width:12.5rem;cursor:pointer;text-align:left;
+  font-family:inherit;color:inherit;box-shadow:0 1px 3px rgba(90,65,30,.12)}
+.card:hover{border-color:var(--accent)}
+.card .name{font-weight:700;font-size:1rem;line-height:1.25}
+.card .rel{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.card .dates{font-size:.85rem;color:#5c4b34}
+.card.root{border-color:var(--accent2);border-width:2.5px;background:#f3f6ea;width:10rem}
+.card.root .name{font-size:1.35rem}
+.card.living{border-style:solid;background:#fdfaf2}
+.card.blank{border-style:dashed;color:var(--muted);cursor:default;background:transparent;box-shadow:none}
+.gen-labels{display:flex;gap:0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);padding:0 .6rem .2rem;min-width:min-content}
+.gen-labels span{width:14.6rem;flex:none}
+.gen-labels span:first-child{width:12.1rem}
+/* ---- cards grid / stories ---- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16.5rem,1fr));gap:1rem}
+.person{background:var(--card);border:1px solid var(--line);border-radius:.7rem;
+  padding:1rem 1.1rem;cursor:pointer;text-align:left;font-family:inherit;color:inherit}
+.person:hover{border-color:var(--accent)}
+.person .name{font-weight:700;font-size:1.08rem}
+.person .dates{color:#5c4b34;font-size:.92rem}
+.person p{margin:.45rem 0 0;font-size:.94rem}
+.story{background:var(--card);border-left:4px solid var(--accent);border-radius:.4rem;
+  padding:1rem 1.2rem;margin:1rem 0;box-shadow:0 1px 3px rgba(90,65,30,.08)}
+.story h3{margin-top:0}
+ul.questions li{margin:.45rem 0}
+footer{border-top:3px double var(--line);padding:1.6rem 1rem 2.4rem;text-align:center;
+  color:var(--muted);font-size:.9rem}
+.sources{font-size:.9rem}
+.sources li{margin:.3rem 0;word-break:break-word}
+/* ---- modal ---- */
+dialog{border:1.5px solid var(--line);border-radius:.8rem;background:var(--card);
+  color:var(--ink);max-width:34rem;width:calc(100% - 2rem);padding:1.4rem 1.5rem;
+  font-family:Georgia,serif}
+dialog::backdrop{background:rgba(59,47,35,.45)}
+dialog h3{margin:.1rem 0 .2rem;font-size:1.45rem}
+dialog .dates{color:#5c4b34;margin-bottom:.6rem}
+dialog .close{float:right;background:none;border:1px solid var(--line);border-radius:50%;
+  width:2rem;height:2rem;cursor:pointer;font-size:1rem;color:var(--ink)}
+dialog ul{padding-left:1.2rem}
+@media (max-width:640px){
+  .card{width:10.5rem;padding:.45rem .6rem}
+  .card.root{width:8.5rem}
+  nav a{margin:0 .35rem;font-size:.85rem}
+}
+@media print{
+  nav,.no-print{display:none}
+  body{background:#fff}
+  .tree-wrap{overflow:visible}
+  section{break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">A family history, still being written</div>
+  <h1>The Graham Family Tree</h1>
+  <p>Jaxyn's roots — Crawford County, Pennsylvania, and San Diego backcountry, a park
+  ranger, a dog catcher, and a man they called the Llama Man. Every claim here
+  wears a stamp saying how we know it, because a family story is only worth
+  passing down if it's honest.</p>
+  <div class="rule"></div>
+  <div class="legend" style="justify-content:center">
+    <span class="stamp confirmed">Confirmed</span>
+    <span class="stamp probable">Probable</span>
+    <span class="stamp remembered">Family remembers</span>
+    <span class="stamp unknown">Still a mystery</span>
+  </div>
+  <p style="font-size:.92rem">Living relatives are shown by name and relationship
+  only — no dates, no towns, no details. The full stories belong to those who
+  have passed. Tap any name to read more.</p>
+</header>
+
+<nav>
+  <a href="#tree">The Tree</a>
+  <a href="#people">People</a>
+  <a href="#stories">Stories</a>
+  <a href="#questions">Open Questions</a>
+  <a href="#sources">Sources</a>
+</nav>
+
+<main>
+
+<section id="tree">
+  <h2>The Tree</h2>
+  <p>Jaxyn at the root, his ancestors branching to the right — his father's
+  Graham, Nelson, and McCord lines above, his mother's Warren, Shelleman,
+  Walters, Hoffman, and Calvert lines below. Scroll sideways to walk back
+  through the generations.</p>
+  <div class="tree-wrap">
+    <div class="gen-labels" aria-hidden="true">
+      <span>Jaxyn</span><span>Parents</span><span>Grandparents</span>
+      <span>Great-grandparents</span><span>Great-great-grandparents</span>
+    </div>
+    <div class="tree" id="pedigree"></div>
+  </div>
+  <p class="note">Dashed boxes are honest blanks — ancestors whose names the
+  records haven't given up yet. They are invitations, not failures: every one
+  of them is on the research list below.</p>
+</section>
+
+<section id="people">
+  <h2>People</h2>
+  <h3>Great-uncles, great-aunts, and the wider family</h3>
+  <div class="grid" id="extended"></div>
+  <h3>Living family</h3>
+  <p>Shown by name and relationship only, by family rule.</p>
+  <div class="grid" id="living"></div>
+</section>
+
+<section id="stories">
+  <h2>Stories</h2>
+
+  <article class="story">
+    <h3>The Llama Man <span class="stamp confirmed">Confirmed</span></h3>
+    <p>James Richard Graham — Mike's only brother, Jaxyn's great-uncle — worked
+    at Rohr Industries for more than twenty years, then retired to run
+    <strong>Pacific Crest Llama Packers</strong> out of the El Cajon and Otay
+    Mesa country east of San Diego. Friends remembering him after his death in
+    Mexico on December 13, 2006, wrote of childhood weekends at the ranch in
+    Otay Mesa — llamas, a monkey named Zeek, backgammon tournaments — and of a
+    cabin near Julian, hikes to old caves, sleeping in the loft, and snowball
+    fights. "Jim really knew how to enjoy life," one of them wrote. He had
+    moved to Mexico and was looking forward to living there.</p>
+    <p>His brother Mike's obituary accidentally split his name in two, listing
+    "brothers James Graham and Richard Graham." There was one brother, and
+    this page keeps him whole: <strong>James Richard Graham</strong>.</p>
+  </article>
+
+  <article class="story">
+    <h3>Mike the Ranger <span class="stamp remembered">Family remembers</span></h3>
+    <p>John Michael "Mike" Graham worked for San Diego County — first as a dog
+    catcher, then as a park ranger, retiring as a park supervisor. His country
+    was the county's backcountry parks: Lake Morena, Agua Caliente, the Otay
+    Mountain country, with a stretch living in Jamul. A guestbook note on his
+    brother's obituary independently remembers that Mike worked for the County
+    of San Diego.</p>
+    <p>Family memory also says the <em>San Diego Union-Tribune</em> wrote about
+    him twice — once about fishing, and once about how the cartoon Popeye
+    changed the way he did his work. Those articles haven't been found yet;
+    they likely sit in newspaper archives, and finding them is on the list.
+    Another family story says he may have been a smokejumper out of Descanso
+    for a short stint. That one is <span class="stamp unknown">Still a
+    mystery</span> — plausible for a backcountry fire-country man, but no
+    record has proven it.</p>
+    <p>Mike and Margaret Anne Kiehl were married — Ed confirmed that on
+    December 26, 2026 — though the date and place of the marriage are still
+    unknown. And Mike had stood at the Pymatuning spillway back in Crawford
+    County, Pennsylvania, where the carp pile up so thick the ducks walk on
+    their backs. That visit, remembered by Ed, ties the California ranger
+    back to his parents' Pennsylvania home country.</p>
+  </article>
+
+  <article class="story">
+    <h3>Meadville, Dicksonburg, and Crossing into Ohio <span class="stamp remembered">Family remembers</span></h3>
+    <p>Before San Diego, the Grahams and Nelsons were Crawford County,
+    Pennsylvania, people. Ed remembers the Grahams from <strong>Meadville</strong>
+    and the Nelsons from <strong>Dicksonburg</strong>, with
+    <strong>Linesville</strong> — up by Pymatuning Reservoir — in the Nelson
+    story too. Those towns sit a short drive apart in northwest Pennsylvania,
+    near the Ohio line, which fits what Mike told his son: that they used to
+    have to cross the border into Ohio to get alcohol.</p>
+    <p>At the top of the Graham line stands <strong>Frederick Waldo
+    Graham</strong>, Ed's great-grandfather and father of John Bernard Graham
+    and his brother Frederick. No record of Frederick Waldo himself has been
+    found yet — his dates and his wife's name are still blank — so he stands
+    here on family memory, labeled honestly. On the Nelson side stands
+    <strong>Clarence Nelson</strong>, Dorothy's father. The 1940 census index
+    for Summerhill Township, where Dicksonburg lies, lists the township's only
+    Nelsons as Clarence, Lucy, Dorothy B., Marcia, and James — a probable
+    match for Dorothy's family, with Lucy's maiden name, possibly Bub, still
+    unconfirmed.</p>
+    <p>By 1944 John Bernard and Dorothy were in San Diego County, where Mike
+    was born; Marcia followed in Chula Vista in 1947. The 1950 census finds
+    John B. Graham in San Diego, born in Pennsylvania, working as a spot
+    welding foreman, with Dorothy and children Marcia, James, and John.
+    Somewhere between Crawford County and that census, a Pennsylvania family
+    became a California one.</p>
+  </article>
+
+  <article class="story">
+    <h3>The Two Fredericks <span class="stamp probable">Probable</span></h3>
+    <p>There are two Fredericks, and they must not be merged. Frederick Waldo
+    Graham is the father. His son <strong>Frederick Graham</strong> was John
+    Bernard's brother — one of the Pennsylvania brothers family memory kept —
+    and, Ed remembers, the father of a son named Thomas.</p>
+    <p>The best record candidate for Frederick the son is Fredrick A. Graham
+    of Linesville (May 29, 1916 — December 1, 1968), a painter in Conneaut
+    Township in 1950, married to Ruby Ferguson, with children Elaine, Don, and
+    Beverly in the records. That identification is probable, not confirmed:
+    no record yet ties him to John Bernard or Frederick Waldo, and Thomas has
+    not been found in this family — he is absent from Don's obituary, which
+    counts against a simple match without disproving it. Thomas stays on this
+    page as family memory until a record speaks.</p>
+  </article>
+
+  <article class="story">
+    <h3>Central Pennsylvania Roots <span class="stamp confirmed">Confirmed</span></h3>
+    <p>On Jaxyn's mother's side, the map barely moves: Perry, Cumberland, and
+    Adams counties. Lloyd H. Warren was born in Perry County in 1952, served
+    in the U.S. Air Force, and drove truck. Miriam Shelleman grew up in the
+    Penn Township and Gardners country south of Carlisle, one of three
+    Shelleman sisters. Behind them stand the Warrens and Calverts, the
+    Shellemans and Walters, and — one generation further — George L.
+    Shelleman, born about 1891 in Maryland, whose family crossed into Adams
+    County. Two branches of one tree: one that traveled three thousand miles,
+    and one that stayed home.</p>
+  </article>
+</section>
+
+<section id="questions">
+  <h2>Open Questions</h2>
+  <p>The research continues. These are the blanks we're still working on:</p>
+  <ul class="questions">
+    <li>Who was Frederick Waldo Graham in the records — his dates, his wife,
+    his parents? No exact-name record has been found yet.</li>
+    <li>Is Fredrick A. Graham of Linesville (1916–1968) really Frederick,
+    John Bernard's brother — and where does Thomas Graham fit?</li>
+    <li>Can a record prove Clarence and Lucy Nelson of Summerhill Township
+    were Dorothy's parents, and was Lucy's maiden name Bub?</li>
+    <li>Is John B. Graham of El Cajon (1918–1998) really John Bernard? His
+    death certificate or Social Security application would settle it.</li>
+    <li>When and where were Mike Graham and Margaret Anne Kiehl married?</li>
+    <li>When and where was James Richard Graham born? He isn't in the
+    California birth index, which hints he may have been born back east.</li>
+    <li>Where are Mike's two Union-Tribune articles — the fishing one and the
+    Popeye one?</li>
+    <li>Was Mike really a smokejumper out of Descanso?</li>
+    <li>What were Mike's exact county service years and park assignments? The
+    County Parks History Center may hold his name in its archives.</li>
+    <li>Who was Marcia's husband Maxwell, and when did she settle in
+    Leonardville, Kansas?</li>
+    <li>Can a record directly link Miriam Shelleman to Lloyd Warren, and where
+    is she buried?</li>
+    <li>Who were Harold L. Warren's parents? The Warren line stops with him —
+    for now.</li>
+    <li>Who were Romaine Walters's parents, and where in Maryland did George
+    L. Shelleman's family come from?</li>
+  </ul>
+  <h3>Next records to pull</h3>
+  <ul class="questions">
+    <li><strong>Pennsylvania birth certificates</strong> for Frederick Graham
+    (1916), John Bernard Graham (1918), and Dorothy Nelson (1918). Birth
+    certificates name both parents, so these could confirm Frederick Waldo,
+    his wife, Clarence, and Lucy's maiden name in one step. The Pennsylvania
+    State Archives holds the 1906–1920 birth records and indexes.</li>
+    <li><strong>Fredrick Graham's 1968 Pennsylvania death certificate</strong>,
+    which should name his parents, spouse, occupation, and burial place —
+    the single best test of the Linesville identification.</li>
+    <li><strong>The Crawford County Historical Society</strong> in Meadville:
+    newspaper microfilm, obituary card index, city directories, and cemetery
+    files for the Grahams of Meadville and Linesville and the Nelsons of
+    Dicksonburg and Linesville.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <p>Key records behind this page. Research done December 2026; confidence
+  stamps on each person show how firmly each fact stands.</p>
+  <ul class="sources">
+    <li>Mike Graham obituary, Irvin-Parkview Funeral Home —
+      <a href="https://www.irvinparkview.com/obituaries/john-mike-graham">irvinparkview.com/obituaries/john-mike-graham</a></li>
+    <li>Marcia Maxwell obituary, Irvin-Parkview Funeral Home —
+      <a href="https://www.irvinparkview.com/obituaries/marcia-maxwell">irvinparkview.com/obituaries/marcia-maxwell</a></li>
+    <li>James Richard Graham obituary, San Diego Union-Tribune via Legacy —
+      <a href="https://www.legacy.com/obituaries/name/james-graham-obituary?pid=20504440&amp;view=guestbook">legacy.com</a></li>
+    <li>Margaret Anne Kiehl obituary, San Diego Union-Tribune via Legacy —
+      <a href="https://www.legacy.com/us/obituaries/sandiegouniontribune/name/margaret-kiehl-obituary?id=15442298">legacy.com</a></li>
+    <li>Dorothy Bertha Graham, California Death Index —
+      <a href="https://californiadeathrecords.com/death/dorothy_graham_born_1918_died_1987_6957077">californiadeathrecords.com</a></li>
+    <li>Mike and Marcia Graham, California Birth Index —
+      <a href="https://californiabirthindex.org/fullname/graham/john?from=1930&amp;mother=nelson&amp;to=1960">californiabirthindex.org</a></li>
+    <li>Lloyd H. Warren obituary, Dugan Funeral Homes —
+      <a href="https://www.duganfh.com/obituaries/Lloyd-Warren?obId=27819706">duganfh.com</a></li>
+    <li>Martha F. Murtoff obituary, Dugan Funeral Homes —
+      <a href="https://www.duganfh.com/obituaries/martha-murtoff">duganfh.com</a></li>
+    <li>Murtoff–Shelleman wedding notice, Gettysburg Times, August 17, 1964 —
+      <a href="https://archive.org/stream/gettysburg-times-1964-08-17/gettysburg-times-1964-08-17_djvu.txt">archive.org</a></li>
+    <li>Donna L. Sholly-Green obituary, Carlisle Sentinel via Legacy —
+      <a href="https://www.legacy.com/us/obituaries/cumberlink/name/donna-sholly-green-obituary?id=18013117">legacy.com</a></li>
+    <li>Bertha M. Byers obituary, Gettysburg Times —
+      <a href="https://www.gettysburgtimes.com/obituaries/article_23e7f71c-394d-554a-a2f2-ee7a72bdcd7f.html">gettysburgtimes.com</a></li>
+    <li>Shelleman households, 1950 census index, FamilySearch —
+      <a href="https://www.familysearch.org/en/search/record/results?q.givenName=Romaine&amp;q.surname=Shelleman">familysearch.org</a></li>
+    <li>John B. and Dorothy B. Graham household, 1950 census, San Diego,
+      FamilySearch —
+      <a href="https://www.familysearch.org/en/search/record/results?count=20&amp;q.birthLikeDate.from=1918&amp;q.givenName=John&amp;q.miscKeyword=San%20Diego&amp;q.spouseGivenName=Dorothy&amp;q.spouseSurname=Graham&amp;q.surname=Graham">familysearch.org</a></li>
+    <li>Fredrick A. and Ruby Graham household, 1950 census, Conneaut Township,
+      Crawford County, FamilySearch —
+      <a href="https://www.familysearch.org/en/search/record/results?count=20&amp;q.birthLikeDate.from=1916&amp;q.givenName=Frederick&amp;q.miscKeyword=Crawford&amp;q.spouseGivenName=Ruby&amp;q.spouseSurname=Graham&amp;q.surname=Graham">familysearch.org</a></li>
+    <li>Nelsons of Summerhill Township, 1940 census index —
+      <a href="https://ldsgenealogy.com/PA/1940-Census-Summerhill-in-Crawford-County-PA.htm">ldsgenealogy.com</a></li>
+    <li>Don Allan Graham obituary, Royal-Coleman Funeral Home —
+      <a href="https://www.royalcolemanfuneralhome.com/obituary/Don-Graham/sympathy-landing">royalcolemanfuneralhome.com</a></li>
+    <li>Pennsylvania birth and death records, PA State Archives —
+      <a href="https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-statistics-records">pa.gov</a></li>
+    <li>Crawford County Historical Society research archives —
+      <a href="https://crawfordhistorical.org/research/research-archives/">crawfordhistorical.org</a></li>
+    <li>Smokejumper crew portraits (possible John Graham, unproven), Eastern
+      Washington University / National Smokejumper Association —
+      <a href="https://dc.ewu.edu/nsa_crewpics/124">dc.ewu.edu</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Built with love for Jaxyn, so he knows where he comes from.<br>
+  Living relatives appear by name only. Corrections and memories from family
+  are welcome — this tree grows as the family fills in the blanks.</p>
+</footer>
+
+<dialog id="person-dialog" aria-labelledby="dialog-name">
+  <button class="close" id="dialog-close" aria-label="Close">×</button>
+  <div class="rel" id="dialog-rel" style="text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;color:var(--muted)"></div>
+  <h3 id="dialog-name"></h3>
+  <div class="dates" id="dialog-dates"></div>
+  <div id="dialog-stamp"></div>
+  <div id="dialog-body"></div>
+</dialog>
+
+<script>
+"use strict";
+/* Living people: name + relationship only. Deceased ancestors carry the detail. */
+const PEOPLE = {
+  jaxyn:{name:"Jaxyn",rel:"The root of the tree",living:true,root:true,
+    body:"<p>This tree is for Jaxyn — so he knows the names, the places, and the stories he comes from.</p>"},
+  ed:{name:"Ed Graham",rel:"Father",living:true,
+    body:"<p>Jaxyn's father. The keeper of this tree and the source of many of its family memories.</p>"},
+  becky:{name:"Becky Graham",rel:"Mother",living:true,sub:"born Rebecca Sue Warren",
+    body:"<p>Jaxyn's mother, born Rebecca Sue Warren.</p>"},
+  mike:{name:"John Michael \u201CMike\u201D Graham",rel:"Paternal grandfather",
+    dates:"June 23, 1944, San Diego, California — May 25, 2018, Manhattan, Kansas",
+    stamp:"confirmed",
+    body:"<p>Son of John Bernard Graham and Dorothy Bertha Nelson. He worked for San Diego County as a dog catcher and then a park ranger, retiring as a park supervisor. His country was the backcountry parks — Lake Morena, Agua Caliente, Otay Mountain — and he lived for a time in Jamul.</p><p>Family memory says the San Diego Union-Tribune wrote about him twice, once about fishing and once about how the cartoon Popeye changed his work; the articles are still being hunted. A family story that he was briefly a smokejumper out of Descanso remains unproven. Ed also remembers that Mike had been to the Pymatuning spillway in Crawford County, Pennsylvania, his parents' home country.</p><p>Mike and Margaret Anne Kiehl were married, as Ed confirmed on December 26, 2026; the date and place are still unknown. He spent his last years in Leonardville, Kansas. All of his children share him as their father.</p>",
+    sources:[["Obituary, Irvin-Parkview","https://www.irvinparkview.com/obituaries/john-mike-graham"]]},
+  margaret:{name:"Margaret Anne Kiehl",rel:"Paternal grandmother",
+    dates:"December 26, 1949, Annapolis, Maryland — April 18, 2017, Chula Vista, California",
+    stamp:"confirmed",
+    body:"<p>Ed's mother, daughter of Henry H. and Ann McCord. She grew up in the San Diego and Chula Vista area, graduated from Kearny High School, and worked 33 years for Pacific Bell and AT&amp;T, retiring as a supervisor in 2001.</p><p>She and Mike Graham were married — Ed confirmed the marriage on December 26, 2026 — though the date and place are still unknown.</p>",
+    sources:[["Obituary, Union-Tribune via Legacy","https://www.legacy.com/us/obituaries/sandiegouniontribune/name/margaret-kiehl-obituary?id=15442298"]]},
+  lloyd:{name:"Lloyd H. Warren",rel:"Maternal grandfather",
+    dates:"July 27, 1952, Perry County, Pennsylvania — April 28, 2023, Shippensburg, Pennsylvania",
+    stamp:"confirmed",
+    body:"<p>Becky's father, son of Harold L. Warren and Ruth V. Calvert. A U.S. Air Force veteran and a truck driver. His obituary names his daughter Rebecca and her husband Ed among his children.</p>",
+    sources:[["Obituary, Dugan Funeral Homes","https://www.duganfh.com/obituaries/Lloyd-Warren?obId=27819706"]]},
+  miriam:{name:"Miriam Shelleman",rel:"Maternal grandmother",
+    dates:"Born about 1943, Pennsylvania — died before February 2026",
+    stamp:"probable",
+    body:"<p>Becky's mother. She is very likely Miriam J. Shelleman, who appears as a child in the 1950 census in Penn Township, Cumberland County, in the household of John W. Shelleman and Romaine I. Walters, and as a bridesmaid at her sister Martha's wedding in 1964. She later bore the surname Jumper. A record directly linking her to Lloyd and Becky has not yet been found, so this identification is labeled probable.</p>",
+    sources:[["1950 census index, FamilySearch","https://www.familysearch.org/en/search/record/results?q.givenName=Romaine&q.surname=Shelleman"],
+             ["Gettysburg Times, Aug 17, 1964","https://archive.org/stream/gettysburg-times-1964-08-17/gettysburg-times-1964-08-17_djvu.txt"]]},
+  johnbernard:{name:"John Bernard Graham",rel:"Great-grandfather",
+    dates:"Probably December 4, 1918 — January 21, 1998, El Cajon, California",
+    stamp:"probable",
+    body:"<p>Mike's father, son of Frederick Waldo Graham. Family memory places the Grahams in Meadville, Crawford County, Pennsylvania, and gives John Bernard a brother, Frederick Graham, who stayed in Pennsylvania. The 1950 census confirms John B. Graham in San Diego, born in Pennsylvania, working as a spot welding foreman, with his wife Dorothy and children Marcia, James, and John. He is probably the John B. Graham of El Cajon who died in 1998, but that match still needs a death certificate or Social Security application to confirm. He is not the baseball player of the same name.</p>",
+    sources:[["1950 census, San Diego, FamilySearch","https://www.familysearch.org/en/search/record/results?count=20&q.birthLikeDate.from=1918&q.givenName=John&q.miscKeyword=San%20Diego&q.spouseGivenName=Dorothy&q.spouseSurname=Graham&q.surname=Graham"]]},
+  dorothy:{name:"Dorothy Bertha Nelson",rel:"Great-grandmother",
+    dates:"June 5, 1918, Pennsylvania — July 26, 1987, San Diego County, California",
+    stamp:"confirmed",
+    body:"<p>Mike's mother. Her California death record confirms she was born in Pennsylvania, the daughter of a Nelson father and a mother whose maiden name was Bub. Family memory names her father as Clarence Nelson and places the Nelsons in Dicksonburg and Linesville, Crawford County. The 1940 census index for Summerhill Township — where Dicksonburg lies — lists Clarence, Lucy, Dorothy B., Marcia, and James Nelson, a probable match for her family. By 1944 she was in San Diego County, and the 1950 census shows her there with John and their children Marcia, James, and John.</p>",
+    sources:[["California Death Index","https://californiadeathrecords.com/death/dorothy_graham_born_1918_died_1987_6957077"],
+             ["1940 census index, Summerhill Township","https://ldsgenealogy.com/PA/1940-Census-Summerhill-in-Crawford-County-PA.htm"]]},
+  henry:{name:"Henry H. McCord",rel:"Great-grandfather",dates:"Dates unknown",stamp:"unknown",
+    body:"<p>Margaret's father, named in her obituary. Nothing further is confirmed yet.</p>"},
+  ann:{name:"Ann McCord",rel:"Great-grandmother",dates:"Dates unknown",stamp:"unknown",
+    body:"<p>Margaret's mother, named in her obituary. Her maiden name is still unknown.</p>"},
+  harold:{name:"Harold L. Warren",rel:"Great-grandfather",dates:"Dates unknown",stamp:"unknown",
+    body:"<p>Lloyd's father, named in Lloyd's obituary. Two Harold Warrens appear in the 1950 census in Perry County and Shippensburg, but neither is proven to be him. The Warren line stops here — for now.</p>"},
+  ruth:{name:"Ruth V. Calvert",rel:"Great-grandmother",
+    dates:"Probably January 14, 1924, West Fairview — April 9, 2000, Boiling Springs, Pennsylvania",
+    stamp:"probable",
+    body:"<p>Lloyd's mother. Her maiden name Calvert is confirmed through her daughter Donna's obituary (Lloyd's obituary misprints it as Covert). She was married first to Donald Lauver, then to Harold Warren, and later bore the surname Erdman. Her exact dates and parents — probably William Wilson Calvert and Florence Mason — rest on index snippets and are labeled probable.</p>",
+    sources:[["Donna Sholly-Green obituary via Legacy","https://www.legacy.com/us/obituaries/cumberlink/name/donna-sholly-green-obituary?id=18013117"]]},
+  johnw:{name:"John W. Shelleman",rel:"Great-grandfather",
+    dates:"Born about 1916, Pennsylvania — died before 2026",stamp:"confirmed",
+    body:"<p>Miriam's father. In 1950 the family was in Penn Township, Cumberland County; by 1964 they were of Gardners. Records suggest his full name was John William Shelleman and that he served in the U.S. Army in the Second World War era.</p>"},
+  romaine:{name:"Romaine I. Walters",rel:"Great-grandmother",
+    dates:"Born about 1923, Pennsylvania — died before 2026",stamp:"confirmed",
+    body:"<p>Miriam's mother; her maiden name Walters is confirmed by her daughter Martha's obituary. Her parents are still unknown.</p>",
+    sources:[["Martha Murtoff obituary, Dugan Funeral Homes","https://www.duganfh.com/obituaries/martha-murtoff"]]},
+  frederickwaldo:{name:"Frederick Waldo Graham",rel:"Great-great-grandfather",
+    dates:"Dates unknown — Meadville, Crawford County, Pennsylvania",stamp:"remembered",
+    body:"<p>Ed's great-grandfather, father of John Bernard Graham and his brother Frederick Graham. Family memory places the Grahams in Meadville, Crawford County. No record of Frederick Waldo himself has been found yet — his dates, occupation, burial, and parents are unknown — so he stands here on family memory until a record, most likely a son's Pennsylvania birth certificate, names him.</p>"},
+  frederickwife:{name:"? Graham",rel:"Great-great-grandmother",blank:true,stamp:"unknown",
+    body:"<p>Frederick Waldo Graham's wife and mother of John Bernard and Frederick. Her name is still unknown; a Pennsylvania birth certificate for either son should name her.</p>"},
+  clarence:{name:"Clarence Nelson",rel:"Great-great-grandfather",
+    dates:"Born about 1892 — Dicksonburg, Crawford County, Pennsylvania",stamp:"probable",
+    body:"<p>Ed's great-grandfather and Dorothy Bertha Nelson's father, by family memory. The Nelsons were of Dicksonburg, with Linesville also in their story. He is probably the Clarence Nelson, born about 1892, listed in the 1940 census index for Summerhill Township — Dicksonburg's township — alongside Lucy, Dorothy B., Marcia, and James Nelson. His exact dates, occupation, and burial are still unknown.</p>",
+    sources:[["1940 census index, Summerhill Township","https://ldsgenealogy.com/PA/1940-Census-Summerhill-in-Crawford-County-PA.htm"]]},
+  lucy:{name:"Lucy Nelson",rel:"Great-great-grandmother",
+    dates:"Born about 1898 — Crawford County, Pennsylvania",stamp:"probable",
+    body:"<p>Probably Clarence Nelson's wife and Dorothy's mother, listed with the family in Summerhill Township in 1940. Dorothy's death record says her mother's maiden name was Bub, but no record yet proves Lucy's maiden name was Bub — that part is still a hypothesis.</p>",
+    sources:[["1940 census index, Summerhill Township","https://ldsgenealogy.com/PA/1940-Census-Summerhill-in-Crawford-County-PA.htm"]]},
+  william:{name:"William Wilson Calvert",rel:"Great-great-grandfather",dates:"Dates unconfirmed",stamp:"probable",
+    body:"<p>Probably Ruth Calvert's father, per index snippets. Not yet proven.</p>"},
+  florence:{name:"Florence Mason",rel:"Great-great-grandmother",dates:"Dates unconfirmed",stamp:"probable",
+    body:"<p>Probably Ruth Calvert's mother, per index snippets. Not yet proven.</p>"},
+  george:{name:"George L. Shelleman",rel:"Great-great-grandfather",
+    dates:"Born about 1891, Maryland — death unknown",stamp:"probable",
+    body:"<p>Probably John W. Shelleman's father. The 1950 census places George and his wife Bertha in Cumberland Township, Adams County, and a daughter's obituary lists a predeceased brother John among their children. His Maryland birth is the Shelleman line's one sourced clue to where the family came from before Adams County.</p>",
+    sources:[["1950 census index, FamilySearch","https://www.familysearch.org/en/search/record/results?q.givenName=George%20L&q.surname=Shelleman&q.birthLikeDate.from=1889&q.birthLikeDate.to=1893"]]},
+  bertha:{name:"Bertha M. Hoffman",rel:"Great-great-grandmother",
+    dates:"Born about 1887 — death unknown",stamp:"probable",
+    body:"<p>Probably John W. Shelleman's mother, wife of George L. Shelleman of Adams County.</p>",
+    sources:[["Bertha M. Byers obituary, Gettysburg Times","https://www.gettysburgtimes.com/obituaries/article_23e7f71c-394d-554a-a2f2-ee7a72bdcd7f.html"]]},
+  waltersfather:{name:"? Walters",rel:"Great-great-grandfather",blank:true,stamp:"unknown",
+    body:"<p>Romaine's father. Still unknown.</p>"},
+  waltersmother:{name:"? Walters",rel:"Great-great-grandmother",blank:true,stamp:"unknown",
+    body:"<p>Romaine's mother. Still unknown.</p>"}
+};
+
+/* Pedigree: [personId, fatherSubtree, motherSubtree] */
+const TREE = ["jaxyn",
+  ["ed",
+    ["mike",
+      ["johnbernard",["frederickwaldo"],["frederickwife"]],
+      ["dorothy",["clarence"],["lucy"]]],
+    ["margaret",["henry"],["ann"]]],
+  ["becky",
+    ["lloyd",["harold"],["ruth",["william"],["florence"]]],
+    ["miriam",
+      ["johnw",["george"],["bertha"]],
+      ["romaine",["waltersfather"],["waltersmother"]]]]
+];
+
+const EXTENDED = [
+  {name:"Frederick Graham",dates:"Probably May 29, 1916 — December 1, 1968, Linesville, Pennsylvania",
+   stamp:"probable",rel:"Great-great-uncle — John Bernard's brother",
+   body:"<p>Son of Frederick Waldo Graham and brother of John Bernard. Ed remembers that Frederick had a son named Thomas. The probable record candidate is Fredrick A. Graham of Linesville, Crawford County — a painter in Conneaut Township in 1950, married to Ruby Ferguson, with children Elaine, Don, and Beverly in the records. No record yet ties him to John Bernard or Frederick Waldo, and Thomas has not been found in this family; he is absent from Don's obituary, which counts against a simple match without disproving it. Thomas is kept here as family memory, name and relationship only.</p>",
+   sources:[["1950 census, Conneaut Township, FamilySearch","https://www.familysearch.org/en/search/record/results?count=20&q.birthLikeDate.from=1916&q.givenName=Frederick&q.miscKeyword=Crawford&q.spouseGivenName=Ruby&q.spouseSurname=Graham&q.surname=Graham"],
+            ["Don Allan Graham obituary, Royal-Coleman","https://www.royalcolemanfuneralhome.com/obituary/Don-Graham/sympathy-landing"]]},
+  {name:"James Richard Graham",dates:"Died December 13, 2006, Mexico",stamp:"confirmed",
+   rel:"Great-uncle — \u201CThe Llama Man\u201D",
+   body:"<p>Mike's only brother. Twenty-plus years at Rohr Industries, then Pacific Crest Llama Packers out of El Cajon and Otay Mesa — a ranch with llamas and a monkey named Zeek, a cabin near Julian, and a retirement in Mexico. His brother's obituary split his name into \u201CJames and Richard\u201D; there was one man, and he is kept whole here.</p>",
+   sources:[["Obituary via Legacy","https://www.legacy.com/obituaries/name/james-graham-obituary?pid=20504440&view=guestbook"]]},
+  {name:"Marcia Elaine Maxwell",dates:"July 6, 1947, Chula Vista, California — May 31, 2025, Leonardville, Kansas",
+   stamp:"confirmed",rel:"Great-aunt",
+   body:"<p>Mike's sister, born Marcia Elaine Graham in Chula Vista. She worked as an aerospace electrician and spent her last years in Leonardville, Kansas, the same small town as her brother.</p>",
+   sources:[["Obituary, Irvin-Parkview","https://www.irvinparkview.com/obituaries/marcia-maxwell"]]},
+  {name:"Martha Faye Murtoff",dates:"April 2, 1944, Carlisle, Pennsylvania — February 28, 2026, Carlisle",
+   stamp:"confirmed",rel:"Great-aunt",
+   body:"<p>Miriam's sister, born Martha Faye Shelleman in Carlisle and a 1962 Carlisle High School graduate. Her 1964 wedding notice names Miriam as her bridesmaid, and her obituary is the record that tells us Miriam had passed before her.</p>",
+   sources:[["Obituary, Dugan Funeral Homes","https://www.duganfh.com/obituaries/martha-murtoff"]]}
+];
+
+const LIVING = [
+  ["Ed Graham","Father"],["Becky Graham","Mother"],
+  ["Larue","Paternal aunt"],["Wendy","Paternal aunt"],
+  ["Johnny","Paternal uncle"],["Jim","Paternal uncle"],["Tim","Paternal uncle"],
+  ["Norma","Great-aunt"]
+];
+
+const STAMP_LABEL = {confirmed:"Confirmed",probable:"Probable",
+  remembered:"Family remembers",unknown:"Still a mystery"};
+
+function cardEl(id){
+  const p = PEOPLE[id];
+  const b = document.createElement("button");
+  b.className = "card" + (p.root?" root":"") + (p.living?" living":"") + (p.blank?" blank":"");
+  b.innerHTML = '<div class="rel"></div><div class="name"></div>' +
+    (p.sub?'<div class="dates"></div>':"") +
+    (p.dates?'<div class="dates"></div>':"");
+  b.querySelector(".rel").textContent = p.rel;
+  b.querySelector(".name").textContent = p.name;
+  const d = b.querySelectorAll(".dates");
+  if(p.sub) d[0].textContent = p.sub;
+  if(p.dates) d[p.sub?1:0].textContent = p.dates;
+  b.addEventListener("click",()=>openPerson(p));
+  return b;
+}
+function nodeEl(tree){
+  const wrap = document.createElement("div"); wrap.className = "node";
+  wrap.appendChild(cardEl(tree[0]));
+  if(tree[1] || tree[2]){
+    const parents = document.createElement("div"); parents.className = "parents";
+    if(tree[1]) parents.appendChild(nodeEl(tree[1]));
+    if(tree[2]) parents.appendChild(nodeEl(tree[2]));
+    wrap.appendChild(parents);
+  }
+  return wrap;
+}
+document.getElementById("pedigree").appendChild(nodeEl(TREE));
+
+const ext = document.getElementById("extended");
+EXTENDED.forEach(p=>{
+  const b=document.createElement("button"); b.className="person";
+  b.innerHTML='<div class="rel" style="text-transform:uppercase;letter-spacing:.07em;font-size:.74rem;color:var(--muted)"></div><div class="name"></div><div class="dates"></div><p></p>';
+  b.querySelector(".rel").textContent=p.rel;
+  b.querySelector(".name").textContent=p.name;
+  b.querySelector(".dates").textContent=p.dates;
+  b.querySelector("p").innerHTML='<span class="stamp '+p.stamp+'">'+STAMP_LABEL[p.stamp]+'</span>';
+  b.addEventListener("click",()=>openPerson(p));
+  ext.appendChild(b);
+});
+
+const liv = document.getElementById("living");
+LIVING.forEach(([name,rel])=>{
+  const d=document.createElement("div"); d.className="person"; d.style.cursor="default";
+  d.innerHTML='<div class="rel" style="text-transform:uppercase;letter-spacing:.07em;font-size:.74rem;color:var(--muted)"></div><div class="name"></div>';
+  d.querySelector(".rel").textContent=rel;
+  d.querySelector(".name").textContent=name;
+  liv.appendChild(d);
+});
+
+const dialog = document.getElementById("person-dialog");
+function openPerson(p){
+  document.getElementById("dialog-rel").textContent = p.rel || "";
+  document.getElementById("dialog-name").textContent = p.name;
+  document.getElementById("dialog-dates").textContent =
+    p.living ? "Living — shown by name only." : (p.dates || "");
+  document.getElementById("dialog-stamp").innerHTML = p.stamp
+    ? '<span class="stamp '+p.stamp+'">'+STAMP_LABEL[p.stamp]+'</span>' : "";
+  let html = p.body || "";
+  if(p.sources && p.sources.length){
+    html += "<h4>Sources</h4><ul>" + p.sources.map(s =>
+      '<li><a href="'+s[1]+'" rel="noopener">'+s[0]+"</a></li>").join("") + "</ul>";
+  }
+  document.getElementById("dialog-body").innerHTML = html;
+  if(typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open","");
+}
+document.getElementById("dialog-close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# The Graham Family Tree — static site
+
+A single-file family-tree website (`index.html`, inline CSS/JS, no build step).
+Works from `file://` and on GitHub Pages.
+
+## Publish on GitHub Pages (free)
+
+1. Create a GitHub repository (e.g. `graham-family-tree`).
+2. Upload `index.html` (and this README) to the repo root.
+3. Repo **Settings → Pages → Build and deployment**: source "Deploy from a
+   branch", branch `main`, folder `/ (root)`. Save.
+4. The site appears at `https://<username>.github.io/graham-family-tree/`
+   within a few minutes.
+
+To update later: edit `index.html`, commit/push (or re-upload), and Pages
+redeploys automatically.
+
+## How to update content
+
+Everything lives in the `<script>` at the bottom of `index.html`:
+
+- `PEOPLE` — one entry per person on the pedigree. Fields: `name`, `rel`
+  (relationship to Jaxyn), `dates`, `stamp`
+  (`confirmed` / `probable` / `remembered` / `unknown`), `body` (HTML shown
+  in the pop-up), `sources` (list of `[label, url]` pairs).
+- `TREE` — the pedigree structure: `[personId, fatherSubtree, motherSubtree]`.
+  Add a generation by nesting another array.
+- `EXTENDED` — great-uncles/aunts cards. `LIVING` — living family, name and
+  relationship only.
+
+## Privacy rules (do not break)
+
+- Living people: **name and relationship only** — no birthdates, towns,
+  addresses, schools, photos, or contact details. Jaxyn is a minor: name only.
+- The Kiehl family is omitted by Ed's direction; Margaret Anne Kiehl appears
+  only as Ed's mother.
+- James Richard Graham's children are not included (parked by Ed).
+- Every factual claim keeps its confidence stamp; when research upgrades a
+  "probable" to "confirmed," update the stamp and add the source link.
+
+Research behind the content: December 2026 genealogy reports on the
+Graham/Nelson/McCord and Warren/Shelleman lines, plus Ed's confirmed family
+facts and corrections (one brother James Richard, county dog catcher/park
+ranger, Descanso smokejumper story unproven). Updated December 26, 2026 with
+Ed's Crawford County breadcrumbs: Frederick Waldo Graham of Meadville (father
+of John Bernard and Frederick), Frederick Graham and his son Thomas (probable
+Linesville candidate Fredrick A. Graham, 1916–1968), Clarence and Lucy Nelson
+of Dicksonburg/Linesville, Mike and Margaret's marriage, Mike at the
+Pymatuning spillway, and the confirmed 1950 San Diego household. Next records:
+Pennsylvania birth certificates (Frederick 1916, John 1918, Dorothy 1918),
+Fredrick Graham's 1968 death certificate, Crawford County Historical Society.
