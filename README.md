@@ -49,3 +49,10 @@ of Dicksonburg/Linesville, Mike and Margaret's marriage, Mike at the
 Pymatuning spillway, and the confirmed 1950 San Diego household. Next records:
 Pennsylvania birth certificates (Frederick 1916, John 1918, Dorothy 1918),
 Fredrick Graham's 1968 death certificate, Crawford County Historical Society.
+
+Updated December 26, 2026 (evening): Romayne (Walters) Shelleman spelling
+corrected per Ed (records may show Romaine); Norma Beamer, Martha/Miriam
+confirmations, Ruth V. Calvert maiden name, George L. Shelleman and Bertha M.
+Hoffman as probable-strong parents of John W., Marcia's children Brenda,
+Jaymie, and Charles (living, name only), and Marco Antonio Flores folded in.
+Republished to https://edgv2.github.io/Graham-family-tree/ .
