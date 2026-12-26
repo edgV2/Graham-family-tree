@@ -83,6 +83,11 @@ h3{font-size:1.2rem;margin:1.4rem 0 .4rem}
 .person .name{font-weight:700;font-size:1.08rem}
 .person .dates{color:#5c4b34;font-size:.92rem}
 .person p{margin:.45rem 0 0;font-size:.94rem}
+.siblings{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin-top:1rem}
+.sibling{background:#f3f6ea;border:2px solid var(--accent2);border-radius:.7rem;
+  padding:1rem 1.1rem;text-align:center;box-shadow:0 1px 3px rgba(90,65,30,.12)}
+.sibling .name{font-weight:700;font-size:1.15rem;line-height:1.3}
+.sibling .rel{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-top:.3rem}
 .story{background:var(--card);border-left:4px solid var(--accent);border-radius:.4rem;
   padding:1rem 1.2rem;margin:1rem 0;box-shadow:0 1px 3px rgba(90,65,30,.08)}
 .story h3{margin-top:0}
@@ -137,6 +142,7 @@ dialog ul{padding-left:1.2rem}
 </header>
 
 <nav>
+  <a href="#siblings">Brothers &amp; Sisters</a>
   <a href="#tree">The Tree</a>
   <a href="#people">People</a>
   <a href="#stories">Stories</a>
@@ -145,6 +151,30 @@ dialog ul{padding-left:1.2rem}
 </nav>
 
 <main>
+
+<section id="siblings">
+  <h2>Jaxyn's Brothers and Sisters</h2>
+  <p>Jaxyn doesn't stand at the root alone. These are his brothers and sisters —
+  shown by name and relationship only, by family rule for the living.</p>
+  <div class="siblings">
+    <div class="sibling">
+      <div class="name">Aybrahm Travis Graham</div>
+      <div class="rel">Brother — Ed and Becky's son</div>
+    </div>
+    <div class="sibling">
+      <div class="name">Tyler James Graham</div>
+      <div class="rel">Brother — Ed's son</div>
+    </div>
+    <div class="sibling">
+      <div class="name">Kayli Jo Starner</div>
+      <div class="rel">Sister — Becky's daughter</div>
+    </div>
+    <div class="sibling">
+      <div class="name">Destini Maree Starner</div>
+      <div class="rel">Sister — Becky's daughter</div>
+    </div>
+  </div>
+</section>
 
 <section id="tree">
   <h2>The Tree</h2>
