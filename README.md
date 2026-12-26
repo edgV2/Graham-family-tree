@@ -56,3 +56,15 @@ confirmations, Ruth V. Calvert maiden name, George L. Shelleman and Bertha M.
 Hoffman as probable-strong parents of John W., Marcia's children Brenda,
 Jaymie, and Charles (living, name only), and Marco Antonio Flores folded in.
 Republished to https://edgv2.github.io/Graham-family-tree/ .
+
+Updated December 26, 2026 (late evening): Ruby M. Ferguson Graham research
+(probably 1917–1999, parents Carl Ferguson and Marjorie A. Howard, siblings,
+children Beverly/Don Allan/Elaine, Thomas still unknown); 1950 census sheet
+detail for John Bernard's household (James Pennsylvania-born, Mike and Marcia
+California-born, move west bracketed about 1939–1944); James Richard Graham
+probably born June 19, 1938 in Pennsylvania, town unknown; Jaxyn's siblings
+Aybrahm Travis Graham, Tyler James Graham (mother Vicki Charissa Heth), Kayli
+Jo Starner and Destini Maree Starner (father Tim Starner; Becky and Tim
+divorced 2000) added living name/relationship only, no birthdates. Tree space
+at 64 people / 167 facts. Republished to
+https://edgv2.github.io/Graham-family-tree/ .
