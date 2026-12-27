@@ -134,3 +134,8 @@ Seth/Rebecca pages show the entire family lineage on each side (Seth:
 Graham/Nelson/Ferguson/McCord + children; Rebecca: Warren/Calvert/
 Shelleman/Walters + children), starting with Seth Edward Graham /
 Rebecca Graham respectively.
+Joshua J. Traxler added Dec 26, 2026: Rebecca's maternal half-brother
+(same mother Miriam Shelleman; father not Lloyd Warren, father's name not
+assumed), children Daymn Traxler and Lily Traxler, their mother Monica
+Hand — all living name-only, Confirmed (Ed-confirmed). Spelling Daymn as
+Ed wrote.
