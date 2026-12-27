@@ -76,3 +76,10 @@ painter at Viscos Co, Ruby 33, Beverly 9, Don 6, Elaine 1, all
 Pennsylvania-born. Elaine's married name "Jury" (Don's obituary only)
 flagged unconfirmed by family. Tree space at 64 people / 170 facts.
 Republished to https://edgv2.github.io/Graham-family-tree/ .
+
+Updated December 26, 2026 (night): added `tree.html` — a clean, shareable,
+full-screen tree-only page (chart + Jaxyn's siblings, pan/zoom, Print / Save
+PDF button, no stories or research notes) for sending to family. Linked from
+the top nav of `index.html` as "Tree only / full-screen tree". Direct link:
+https://edgv2.github.io/Graham-family-tree/tree.html . Note: tree.html carries
+its own copy of the pedigree data — update both files when the tree changes.

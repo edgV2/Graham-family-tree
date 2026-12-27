@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Graham Family Tree</title>
+<meta name="description" content="The Graham family tree — Jaxyn's roots. Living relatives shown by name only.">
+<style>
+:root{--paper:#f7f1e3;--ink:#3b2f23;--muted:#7a6a55;--accent:#8a5a2b;--accent2:#5d7247;--card:#fffdf7;--line:#c9b48c}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Iowan Old Style','Times New Roman',serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:3px double var(--line);background:rgba(247,241,227,.97);z-index:5}
+header h1{font-size:1.25rem;margin:0;font-weight:600}
+header .spacer{flex:1}
+header a,header button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.35rem .8rem;text-decoration:none;cursor:pointer}
+header a:hover,header button:hover{border-color:var(--accent)}
+.legend{font-size:.78rem;color:var(--muted)}
+#viewport{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 0%,#fff8e8 0%,var(--paper) 70%)}
+#viewport:active{cursor:grabbing}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;padding:1.5rem}
+.tree{display:flex;align-items:center;min-width:min-content}
+.node{display:flex;align-items:center}
+.parents{display:flex;flex-direction:column;justify-content:center;gap:.9rem;margin-left:2.1rem;position:relative}
+.parents::before{content:"";position:absolute;left:-2.1rem;top:50%;width:2.1rem;border-top:2px solid var(--line)}
+.parents>.node{position:relative}
+.parents>.node::before{content:"";position:absolute;left:-2.1rem;top:50%;width:2.1rem;border-top:2px solid var(--line)}
+.parents>.node::after{content:"";position:absolute;left:-2.1rem;width:0;border-left:2px solid var(--line)}
+.parents>.node:first-child::after{top:50%;height:calc(50% + .45rem)}
+.parents>.node:last-child::after{bottom:50%;height:calc(50% + .45rem)}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;padding:.55rem .8rem;width:12.5rem;text-align:left;font-family:inherit;color:inherit;box-shadow:0 1px 3px rgba(90,65,30,.12)}
+.card .name{font-weight:700;font-size:1rem;line-height:1.25}
+.card .rel{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.card .dates{font-size:.82rem;color:#5c4b34}
+.card.root{border-color:var(--accent2);border-width:2.5px;background:#f3f6ea;width:10rem}
+.card.root .name{font-size:1.35rem}
+.card.blank{border-style:dashed;color:var(--muted);background:transparent;box-shadow:none}
+.card.probable{border-style:dashed}
+.siblings{display:flex;flex-direction:column;gap:.6rem;margin-right:1.2rem}
+.siblings .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-align:center}
+.sibling{background:#f3f6ea;border:2px solid var(--accent2);border-radius:.6rem;padding:.5rem .8rem;width:11rem;text-align:center}
+.sibling .name{font-weight:700;line-height:1.25}
+.sibling .rel{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.rootrow{display:flex;align-items:center}
+@media print{
+  header .controls{display:none}
+  body{display:block;background:#fff}
+  #viewport{overflow:visible;position:static}
+  #canvas{position:static;transform:none!important;padding:.5rem}
+  @page{size:landscape;margin:.4in}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Graham Family Tree</h1>
+  <span class="legend">Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom</span>
+  <span class="spacer"></span>
+  <span class="controls">
+    <button id="fit" type="button">Fit whole tree</button>
+    <button id="print" type="button">Print / Save PDF</button>
+    <a href="index.html">Full family history</a>
+  </span>
+</header>
+<div id="viewport"><div id="canvas"><div class="rootrow" id="rootrow"></div></div></div>
+<script>
+"use strict";
+const PEOPLE = {
+  jaxyn:{name:"Jaxyn",rel:"The root of the tree",living:true,root:true},
+  ed:{name:"Ed Graham",rel:"Father",living:true},
+  becky:{name:"Becky Graham",rel:"Mother",living:true,sub:"born Rebecca Sue Warren"},
+  mike:{name:"John Michael \u201CMike\u201D Graham",rel:"Paternal grandfather",
+    dates:"June 23, 1944, San Diego, California — May 25, 2018, Manhattan, Kansas",
+    stamp:"confirmed"},
+  margaret:{name:"Margaret Anne Kiehl",rel:"Paternal grandmother",
+    dates:"December 26, 1949, Annapolis, Maryland — April 18, 2017, Chula Vista, California",
+    stamp:"confirmed"},
+  lloyd:{name:"Lloyd H. Warren",rel:"Maternal grandfather",
+    dates:"July 27, 1952, Perry County, Pennsylvania — April 28, 2023, Shippensburg, Pennsylvania",
+    stamp:"confirmed"},
+  miriam:{name:"Miriam Shelleman",rel:"Maternal grandmother",
+    dates:"Born about 1943, Pennsylvania — died before February 2026",
+    stamp:"probable"},
+  johnbernard:{name:"John Bernard Graham",rel:"Great-grandfather",
+    dates:"Probably December 4, 1918 — January 21, 1998, El Cajon, California",
+    stamp:"probable"},
+  dorothy:{name:"Dorothy Bertha Nelson",rel:"Great-grandmother",
+    dates:"June 5, 1918, Pennsylvania — July 26, 1987, San Diego County, California",
+    stamp:"confirmed"},
+  henry:{name:"Henry H. McCord",rel:"Great-grandfather",dates:"Dates unknown",stamp:"unknown"},
+  ann:{name:"Ann McCord",rel:"Great-grandmother",dates:"Dates unknown",stamp:"unknown"},
+  harold:{name:"Harold L. Warren",rel:"Great-grandfather",dates:"Dates unknown",stamp:"unknown"},
+  ruth:{name:"Ruth V. Calvert",rel:"Great-grandmother",
+    dates:"Probably January 14, 1924, West Fairview — April 9, 2000, Boiling Springs, Pennsylvania",
+    stamp:"probable"},
+  johnw:{name:"John W. Shelleman",rel:"Great-grandfather",
+    dates:"Born about 1916, Pennsylvania — died before 2026",stamp:"confirmed"},
+  romayne:{name:"Romayne I. Walters",rel:"Great-grandmother",
+    dates:"Born about 1923, Pennsylvania — died before 2026",stamp:"confirmed"},
+  frederickwaldo:{name:"Frederick Waldo Graham",rel:"Great-great-grandfather",
+    dates:"Dates unknown — Meadville, Crawford County, Pennsylvania",stamp:"remembered"},
+  frederickwife:{name:"? Graham",rel:"Great-great-grandmother",blank:true,stamp:"unknown"},
+  clarence:{name:"Clarence Nelson",rel:"Great-great-grandfather",
+    dates:"Born about 1892 — Dicksonburg, Crawford County, Pennsylvania",stamp:"probable"},
+  lucy:{name:"Lucy Nelson",rel:"Great-great-grandmother",
+    dates:"Born about 1898 — Crawford County, Pennsylvania",stamp:"probable"},
+  william:{name:"William Wilson Calvert",rel:"Great-great-grandfather",dates:"Dates unconfirmed",stamp:"probable"},
+  florence:{name:"Florence Mason",rel:"Great-great-grandmother",dates:"Dates unconfirmed",stamp:"probable"},
+  george:{name:"George L. Shelleman",rel:"Great-great-grandfather",
+    dates:"Born about 1891 — death unknown",stamp:"probable"},
+  bertha:{name:"Bertha M. Hoffman",rel:"Great-great-grandmother",
+    dates:"Born about 1887 — death unknown",stamp:"probable"},
+  waltersfather:{name:"? Walters",rel:"Great-great-grandfather",blank:true,stamp:"unknown"},
+  waltersmother:{name:"? Walters",rel:"Great-great-grandmother",blank:true,stamp:"unknown"}
+};
+const TREE = ["jaxyn",
+  ["ed",
+    ["mike",
+      ["johnbernard",["frederickwaldo"],["frederickwife"]],
+      ["dorothy",["clarence"],["lucy"]]],
+    ["margaret",["henry"],["ann"]]],
+  ["becky",
+    ["lloyd",["harold"],["ruth",["william"],["florence"]]],
+    ["miriam",
+      ["johnw",["george"],["bertha"]],
+      ["romayne",["waltersfather"],["waltersmother"]]]]
+];
+
+const SIBLINGS=[
+ ["Aybrahm Travis Graham","Brother — Ed and Becky's son"],
+ ["Tyler James Graham","Brother — Ed's son"],
+ ["Kayli Jo Starner","Sister — Becky's daughter"],
+ ["Destini Maree Starner","Sister — Becky's daughter"]
+];
+function cardEl(id){
+  const p=PEOPLE[id],d=document.createElement("div");
+  d.className="card"+(p.root?" root":"")+(p.blank?" blank":"")+((p.stamp==="probable"||p.stamp==="unknown"||p.stamp==="remembered")?" probable":"");
+  d.innerHTML='<div class="rel"></div><div class="name"></div>'+(p.sub?'<div class="dates"></div>':"")+(p.dates?'<div class="dates"></div>':"");
+  d.querySelector(".rel").textContent=p.rel;
+  d.querySelector(".name").textContent=p.name;
+  const ds=d.querySelectorAll(".dates");
+  if(p.sub)ds[0].textContent=p.sub;
+  if(p.dates)ds[p.sub?1:0].textContent=p.dates;
+  return d;
+}
+function nodeEl(t){
+  const w=document.createElement("div");w.className="node";w.appendChild(cardEl(t[0]));
+  if(t[1]||t[2]){const p=document.createElement("div");p.className="parents";
+    if(t[1])p.appendChild(nodeEl(t[1]));if(t[2])p.appendChild(nodeEl(t[2]));w.appendChild(p);}
+  return w;
+}
+const sib=document.createElement("div");sib.className="siblings";
+sib.innerHTML='<div class="label">Jaxyn\'s brothers &amp; sisters</div>';
+SIBLINGS.forEach(([n,r])=>{const d=document.createElement("div");d.className="sibling";
+  d.innerHTML='<div class="name"></div><div class="rel"></div>';
+  d.querySelector(".name").textContent=n;d.querySelector(".rel").textContent=r;sib.appendChild(d);});
+const rootrow=document.getElementById("rootrow");
+rootrow.appendChild(sib);
+const tree=document.createElement("div");tree.className="tree";tree.appendChild(nodeEl(TREE));
+rootrow.appendChild(tree);
+
+/* pan / zoom */
+const vp=document.getElementById("viewport"),cv=document.getElementById("canvas");
+let scale=1,tx=0,ty=0;
+function apply(){cv.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";}
+function fit(){
+  const w=cv.scrollWidth,h=cv.scrollHeight,vw=vp.clientWidth,vh=vp.clientHeight;
+  scale=Math.min(vw/w,vh/h,1);tx=(vw-w*scale)/2;ty=Math.max(0,(vh-h*scale)/2);apply();
+}
+document.getElementById("fit").addEventListener("click",fit);
+document.getElementById("print").addEventListener("click",()=>window.print());
+let drag=null;
+vp.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,tx,ty};vp.setPointerCapture(e.pointerId);});
+vp.addEventListener("pointermove",e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();});
+vp.addEventListener("pointerup",()=>drag=null);
+vp.addEventListener("wheel",e=>{e.preventDefault();
+  const f=e.deltaY<0?1.1:0.9,ns=Math.min(3,Math.max(.15,scale*f));
+  const r=vp.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;apply();
+},{passive:false});
+let pinch=null;
+vp.addEventListener("touchmove",e=>{
+  if(e.touches.length===2){e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pinch){scale=Math.min(3,Math.max(.15,scale*d/pinch));apply();}
+    pinch=d;}
+},{passive:false});
+vp.addEventListener("touchend",()=>pinch=null);
+window.addEventListener("resize",fit);
+fit();
+</script>
+</body>
+</html>
