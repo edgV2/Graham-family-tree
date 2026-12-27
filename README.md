@@ -175,3 +175,5 @@ Updated December 27, 2026: Henry/Ann McCord research pass.
 - index.html Henry/Ann cards and tree.html updated with probable stamps;
   family.html/seth.html McCord branch dates/labels marked probable.
   Living people remain name/relationship only.
+
+Updated December 27, 2026: Henry H. McCord confirmed (Ed-confirmed) — Nov 20, 1918, Kentucky – Nov 1, 1977, San Diego County; stamp upgraded from probable-strong to Confirmed in space and index/family/seth/tree. Ann McCord: Ed believes she was born in Maryland but is not sure — recorded Ed-remembers, uncertain; research check Dec 27, 2026 found no corroborating Maryland birth record for Anne K. McCord b. Mar 26, 1923 (Dignity listing gives no birthplace; maiden name unknown, needed for a birth search). Ann remains probable candidate.
