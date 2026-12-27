@@ -51,12 +51,27 @@ header a:hover,header button:hover{border-color:var(--accent)}
   #canvas{position:static;transform:none!important;padding:.5rem}
   @page{size:landscape;margin:.4in}
 }
+
+/* collapsible top text blocks (Ed, Dec 27 2026): tree visible first */
+details.toptext{border-bottom:1px solid var(--line);background:#fffdf7}
+details.toptext>summary{cursor:pointer;padding:.6rem 1rem;font-weight:600;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent}
+details.toptext>summary::-webkit-details-marker{display:none}
+details.toptext>summary::before{content:"\25B8  "}
+details.toptext[open]>summary::before{content:"\25BE  "}
+details.toptext>summary:hover{text-decoration:underline}
+details.toptext p.legend{display:block;padding:0 1rem .6rem;margin:0}
+details.toptext>section{margin:0}
+.hero details.toptext{border:0;background:transparent;max-width:46rem;margin:.4rem auto 0}
+.hero details.toptext>summary{text-align:center}
+main details.toptext{border:1px solid var(--line);border-radius:.6rem;margin:1.2rem 0}
+main details.toptext>section{padding:0 1rem .6rem}
+@media print{details.toptext>summary{display:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>The Graham Family Tree</h1>
-  <span class="legend">Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom · Click a name marked ▸ Documents to go straight to that person’s documents</span>
+
   <span class="spacer"></span>
   <span class="controls">
     <button id="fit" type="button">Fit whole tree</button>
@@ -66,6 +81,10 @@ header a:hover,header button:hover{border-color:var(--accent)}
     <a href="index.html">Full family history</a>
   </span>
 </header>
+<details class="toptext"><summary>How to read this tree — tap to open</summary>
+<p class="legend">Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom · Click a name marked ▸ Documents to go straight to that person’s documents</p>
+</details>
+
 <div id="viewport"><div id="canvas"><div class="rootrow" id="rootrow"></div></div></div>
 <script>
 "use strict";
@@ -299,6 +318,33 @@ document.addEventListener("keydown",function(e){
   var card=e.target.closest?e.target.closest(".card,.sibling"):null;
   if(card&&card.dataset.documentsHref){e.preventDefault();window.location.href=card.dataset.documentsHref;}
 });
+})();
+</script>
+
+<script>
+/* Collapsible top text: open for in-page anchors and for printing */
+(function(){
+  var printOpened=[];
+  function openForHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var el; try{ el=document.getElementById(decodeURIComponent(id)); }catch(e){ el=document.getElementById(id); }
+    if(!el) return;
+    var changed=false, d=el.closest('details');
+    while(d){ if(!d.open){ d.open=true; changed=true; } d=d.parentElement?d.parentElement.closest('details'):null; }
+    if(changed) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange',openForHash);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(a) setTimeout(openForHash,0);
+  });
+  openForHash();
+  window.addEventListener('beforeprint',function(){
+    printOpened=[];
+    document.querySelectorAll('details.toptext:not([open])').forEach(function(d){ d.open=true; printOpened.push(d); });
+  });
+  window.addEventListener('afterprint',function(){
+    printOpened.forEach(function(d){ d.open=false; }); printOpened=[];
+  });
 })();
 </script>
 </body>

@@ -42,12 +42,27 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
   #canvas{position:static;transform:none!important;padding:.5rem;flex-wrap:wrap}
   @page{size:landscape;margin:.4in}
 }
+
+/* collapsible top text blocks (Ed, Dec 27 2026): tree visible first */
+details.toptext{border-bottom:1px solid var(--line);background:#fffdf7}
+details.toptext>summary{cursor:pointer;padding:.6rem 1rem;font-weight:600;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent}
+details.toptext>summary::-webkit-details-marker{display:none}
+details.toptext>summary::before{content:"\25B8  "}
+details.toptext[open]>summary::before{content:"\25BE  "}
+details.toptext>summary:hover{text-decoration:underline}
+details.toptext p.legend{display:block;padding:0 1rem .6rem;margin:0}
+details.toptext>section{margin:0}
+.hero details.toptext{border:0;background:transparent;max-width:46rem;margin:.4rem auto 0}
+.hero details.toptext>summary{text-align:center}
+main details.toptext{border:1px solid var(--line);border-radius:.6rem;margin:1.2rem 0}
+main details.toptext>section{padding:0 1rem .6rem}
+@media print{details.toptext>summary{display:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>Rebecca Graham — Entire Family Lineage</h1>
-  <span class="legend">All known branches · Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom · Click a name marked ▸ Documents to go straight to that person’s documents</span>
+
   <span class="spacer"></span>
   <span class="controls">
     <button id="fit" type="button">Fit whole tree</button>
@@ -55,11 +70,14 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
     <a href="documents.html"><strong>Documents</strong></a>
   </span>
 </header>
+<details class="toptext"><summary>About this lineage — Civil War notes &amp; how to read it — tap to open</summary>
+<p class="legend">All known branches · Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom · Click a name marked ▸ Documents to go straight to that person’s documents</p>
 <div style="padding:.7rem 1rem;border-bottom:1px solid var(--line);background:#f3f6ea"><span style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)">Starting with</span><div style="font-size:1.6rem;font-weight:700;line-height:1.2">Rebecca Graham</div><div style="color:var(--muted)">Born Rebecca Sue Warren — her entire family lineage, Warren, Calvert, Shelleman, and Walters branches, and her children</div></div>
 <section id="civil-war" style="padding:.7rem 1rem;border-bottom:1px solid var(--line);background:#fffdf7">
   <h2 style="font-size:1rem;margin:0 0 .35rem;color:var(--accent)">Civil War Ancestors — research of December 27, 2026</h2>
   <p><strong>George Phillips Calvert</strong> <strong>[Probable-strong]</strong> — Rebecca's 3× great-grandfather. Private, Company D, 20th Pennsylvania Cavalry (181st Regiment), mustered in 27 February 1864. He is not on the regiment's muster-out roll and is reported to have died 9 February 1865; his sons George and William were admitted to the Pennsylvania Soldiers' Orphan Schools at Harrisburg on 7 September 1865. His death place, cause, and burial are <strong>unknown</strong> — there is no evidence he was killed in battle, and we do not say so. The regiment fought at New Market, Piedmont, Lynchburg, and Kernstown, among other actions, but George's personal presence at any of them is unproven. Next records: the pension files (T288/T289) and the orphan-school application.</p><p><strong>Shelleman/Walters/Hoffman lines</strong> <strong>[Still a mystery]</strong> — Civil War ancestor probable (William Shelleman, below); other leads unlinked: William Shelleman, Co. K, 184th Pennsylvania — pension card supplied by Ed Dec. 27, 2026, widow Emma C. filed 25 Sep. 1902 cert. 544267; Ed confirmed Emma C. is Emma Caroline Mickley, probable mother of George L. Shelleman; and George A. Derstine of Harrisburg, Company B, 10th U.S. Infantry, whose widow drew a pension.</p>
 </section>
+</details>
 <div id="viewport"><div id="canvas"></div></div>
 <script>
 "use strict";
@@ -312,6 +330,33 @@ document.addEventListener("keydown",function(e){
   var card=e.target.closest?e.target.closest(".card,.sibling"):null;
   if(card&&card.dataset.documentsHref){e.preventDefault();window.location.href=card.dataset.documentsHref;}
 });
+})();
+</script>
+
+<script>
+/* Collapsible top text: open for in-page anchors and for printing */
+(function(){
+  var printOpened=[];
+  function openForHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var el; try{ el=document.getElementById(decodeURIComponent(id)); }catch(e){ el=document.getElementById(id); }
+    if(!el) return;
+    var changed=false, d=el.closest('details');
+    while(d){ if(!d.open){ d.open=true; changed=true; } d=d.parentElement?d.parentElement.closest('details'):null; }
+    if(changed) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange',openForHash);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(a) setTimeout(openForHash,0);
+  });
+  openForHash();
+  window.addEventListener('beforeprint',function(){
+    printOpened=[];
+    document.querySelectorAll('details.toptext:not([open])').forEach(function(d){ d.open=true; printOpened.push(d); });
+  });
+  window.addEventListener('afterprint',function(){
+    printOpened.forEach(function(d){ d.open=false; }); printOpened=[];
+  });
 })();
 </script>
 </body>

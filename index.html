@@ -16,7 +16,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:Georgia,'Iowan Old Style','Times New Roman',serif;line-height:1.55}
 a{color:var(--accent)}
-header.hero{padding:3.2rem 1.2rem 2rem;text-align:center;
+header.hero{padding:1.6rem 1.2rem 1.1rem;text-align:center;
   background:radial-gradient(ellipse at 50% -20%,#fff8e8 0%,var(--paper) 65%);
   border-bottom:3px double var(--line)}
 .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.72rem;color:var(--muted)}
@@ -30,6 +30,7 @@ nav{position:sticky;top:0;z-index:20;background:rgba(247,241,227,.95);
   font-size:.92rem;backdrop-filter:blur(4px)}
 nav a{margin:0 .65rem;text-decoration:none;color:var(--ink);white-space:nowrap}
 nav a:hover{text-decoration:underline}
+#tree{margin-top:1.2rem}
 main{max-width:72rem;margin:0 auto;padding:1.5rem 1rem 3rem}
 section{margin:2.6rem 0}
 h2{font-size:1.7rem;border-bottom:1px solid var(--line);padding-bottom:.35rem;font-weight:600}
@@ -118,6 +119,21 @@ dialog ul{padding-left:1.2rem}
   section{break-inside:avoid}
   a{color:inherit;text-decoration:none}
 }
+
+/* collapsible top text blocks (Ed, Dec 27 2026): tree visible first */
+details.toptext{border-bottom:1px solid var(--line);background:#fffdf7}
+details.toptext>summary{cursor:pointer;padding:.6rem 1rem;font-weight:600;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent}
+details.toptext>summary::-webkit-details-marker{display:none}
+details.toptext>summary::before{content:"\25B8  "}
+details.toptext[open]>summary::before{content:"\25BE  "}
+details.toptext>summary:hover{text-decoration:underline}
+details.toptext p.legend{display:block;padding:0 1rem .6rem;margin:0}
+details.toptext>section{margin:0}
+.hero details.toptext{border:0;background:transparent;max-width:46rem;margin:.4rem auto 0}
+.hero details.toptext>summary{text-align:center}
+main details.toptext{border:1px solid var(--line);border-radius:.6rem;margin:1.2rem 0}
+main details.toptext>section{padding:0 1rem .6rem}
+@media print{details.toptext>summary{display:none}}
 </style>
 </head>
 <body>
@@ -125,7 +141,8 @@ dialog ul{padding-left:1.2rem}
 <header class="hero">
   <div class="eyebrow">A family history, still being written</div>
   <h1>The Graham Family Tree</h1>
-  <p>Aybrahm and Jaxyn's roots — Crawford County, Pennsylvania, and San Diego backcountry, a park
+  <details class="toptext"><summary>About this tree &amp; how to read the stamps — tap to open</summary>
+<p>Aybrahm and Jaxyn's roots — Crawford County, Pennsylvania, and San Diego backcountry, a park
   ranger, a dog catcher, and a man they called the Llama Man. Every claim here
   wears a stamp saying how we know it, because a family story is only worth
   passing down if it's honest.</p>
@@ -139,6 +156,7 @@ dialog ul{padding-left:1.2rem}
   <p style="font-size:.92rem">Living relatives are shown by name and relationship
   only — no dates, no towns, no details. The full stories belong to those who
   have passed. Tap any name to read more.</p>
+</details>
 </header>
 
 <nav>
@@ -156,6 +174,7 @@ dialog ul{padding-left:1.2rem}
 
 <main>
 
+<details class="toptext"><summary>Aybrahm and Jaxyn&rsquo;s Brothers and Sisters — tap to open</summary>
 <section id="siblings">
   <h2>Aybrahm and Jaxyn's Brothers and Sisters</h2>
   <p>Aybrahm and Jaxyn stand together at the root of this tree. These are their brothers and sisters —
@@ -178,14 +197,17 @@ dialog ul{padding-left:1.2rem}
       <div class="rel">Sister — Becky's daughter</div>
     </div>
   </div>
-</section>
+</section></details>
+
 
 <section id="tree">
   <h2>The Tree</h2>
-  <p>Aybrahm and Jaxyn at the root together, their ancestors branching to the right — their father's
+  <details class="toptext"><summary>How to read this tree — tap to open</summary>
+<p>Aybrahm and Jaxyn at the root together, their ancestors branching to the right — their father's
   Graham, Nelson, and McCord lines above, their mother's Warren, Shelleman,
   Walters, Hoffman, and Calvert lines below. Scroll sideways to walk back
-  through the generations.</p>
+  through the generations.</p></details>
+
   <div class="tree-wrap">
     <div class="gen-labels" aria-hidden="true">
       <span>Aybrahm &amp; Jaxyn</span><span>Parents</span><span>Grandparents</span>
@@ -936,6 +958,33 @@ dialog.addEventListener("click",e=>{
   const r=dialog.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
 });
+</script>
+
+<script>
+/* Collapsible top text: open for in-page anchors and for printing */
+(function(){
+  var printOpened=[];
+  function openForHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var el; try{ el=document.getElementById(decodeURIComponent(id)); }catch(e){ el=document.getElementById(id); }
+    if(!el) return;
+    var changed=false, d=el.closest('details');
+    while(d){ if(!d.open){ d.open=true; changed=true; } d=d.parentElement?d.parentElement.closest('details'):null; }
+    if(changed) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange',openForHash);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(a) setTimeout(openForHash,0);
+  });
+  openForHash();
+  window.addEventListener('beforeprint',function(){
+    printOpened=[];
+    document.querySelectorAll('details.toptext:not([open])').forEach(function(d){ d.open=true; printOpened.push(d); });
+  });
+  window.addEventListener('afterprint',function(){
+    printOpened.forEach(function(d){ d.open=false; }); printOpened=[];
+  });
+})();
 </script>
 </body>
 </html>

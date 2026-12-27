@@ -307,3 +307,12 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
 - Ed correction Dec. 27, 2026 (supersedes earlier Harold entries): Harold Warren was Lloyd H. Warren's father, but Harold's brother was Sherry and Joe Warren's dad — Harold is NOT Sherry and Joe's father. Which brother is still a mystery; Oren Charles Warren (1934–1975) is the only probable brother found so far and is not assigned as their father without a record. Sherry and Joe's mother is not assumed; Ruth Calvert Erdman is confirmed as Lloyd's mother only. Propagated to index, tree, family, rebecca, documents, and the tree space.
 
 - Galen Kee Bird photo Dec. 27, 2026: Ed asked to add the debriefing photo to the tree and documents. Embedded optimized in documents.html under Galen E. Niedenfuehr (doc-galen-kee-bird-debrief-photo; Galen far right facing camera, lighter shirt, holding notebook), linked from index story; tree/family/seth Galen cards note the photo and name-click goes to documents.html#person-galen-e-niedenfuehr. Source: Ken White, World in Peril (1994), p. 102, via Archive.org. Local optimized copy assets/docs/galen-kee-bird-debrief.jpg.
+
+- Collapsible top text Dec. 27, 2026 (Ed's request — text blocks at the top
+  made it hard to see the trees): on index/tree/family/seth/rebecca the
+  intro/legend/surname-history/Civil War blocks above each tree are now
+  native <details> sections, closed by default, tap the labeled bar to open.
+  Title, nav, and Fit/Print/Documents controls stay visible; all text,
+  links, and stamps preserved inside. In-page anchors into a closed block
+  auto-open it; printing expands the blocks and restores them after.
+  documents.html unchanged (no tree; person anchors untouched).
