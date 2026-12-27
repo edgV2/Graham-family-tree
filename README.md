@@ -123,3 +123,14 @@ sent the entire-family page are not linked through to tree.html or
 index.html. Fit and Print / Save PDF controls remain.
 
 Updated December 26, 2026 (late): Seth Edward Graham display name used on the family trees per his request (person/node labels and Seth Edward & Becky branch); historical "Ed confirmed" provenance wording retained.
+
+Updated December 26, 2026 (late): added `seth.html` (Seth Edward Graham's
+lineage only) and `rebecca.html` (Rebecca Graham's lineage only) — clean
+chart-only shareable pages with pan/zoom and Print / Save PDF, no links to
+index.html, tree.html, family.html, or each other. Each carries its own
+pedigree data copy to update alongside the other pages. Living relatives
+name/relationship only; dashed cards are probable/unknown.
+Seth/Rebecca pages show the entire family lineage on each side (Seth:
+Graham/Nelson/Ferguson/McCord + children; Rebecca: Warren/Calvert/
+Shelleman/Walters + children), starting with Seth Edward Graham /
+Rebecca Graham respectively.

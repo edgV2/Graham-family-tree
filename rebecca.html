@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebecca Graham — Entire Family Lineage</title>
+<meta name="description" content="Rebecca Graham's entire family lineage. Living relatives shown by name only.">
+<style>
+:root{--paper:#f7f1e3;--ink:#3b2f23;--muted:#7a6a55;--accent:#8a5a2b;--accent2:#5d7247;--card:#fffdf7;--line:#c9b48c}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Iowan Old Style','Times New Roman',serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:3px double var(--line);background:rgba(247,241,227,.97);z-index:5}
+header h1{font-size:1.25rem;margin:0;font-weight:600}
+header .spacer{flex:1}
+header a,header button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.35rem .8rem;text-decoration:none;cursor:pointer}
+header a:hover,header button:hover{border-color:var(--accent)}
+.legend{font-size:.78rem;color:var(--muted)}
+#viewport{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 0%,#fff8e8 0%,var(--paper) 70%)}
+#viewport:active{cursor:grabbing}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;padding:1.5rem;display:flex;gap:3rem;align-items:flex-start;min-width:min-content}
+.branch>h2{font-size:1.05rem;margin:0 0 .8rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:.3rem;white-space:nowrap}
+ul.tree,ul.tree ul{list-style:none;margin:0;padding-left:1.6rem;position:relative}
+ul.tree{padding-left:0}
+ul.tree ul::before{content:"";position:absolute;left:.55rem;top:0;bottom:.9rem;border-left:2px solid var(--line)}
+ul.tree li{position:relative;padding:.28rem 0 .28rem .4rem}
+ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;width:1.05rem;border-top:2px solid var(--line)}
+.card{display:inline-block;background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;padding:.45rem .7rem;min-width:11rem;max-width:15rem;box-shadow:0 1px 3px rgba(90,65,30,.12);vertical-align:top}
+.card .name{font-weight:700;line-height:1.25}
+.card .rel{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card .dates{font-size:.8rem;color:#5c4b34}
+.card.probable,.card.unknown{border-style:dashed}
+.card.living{background:#f3f6ea;border-color:var(--accent2)}
+.card.root{border:2.5px solid var(--accent2);background:#f3f6ea}
+.couple{display:inline-flex;gap:.45rem;align-items:stretch;flex-wrap:nowrap}
+.plus{align-self:center;color:var(--muted);font-weight:700}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:.2rem 0 .4rem .4rem;max-width:20rem}
+@media print{
+  header .controls{display:none}
+  body{display:block;background:#fff}
+  #viewport{overflow:visible;position:static}
+  #canvas{position:static;transform:none!important;padding:.5rem;flex-wrap:wrap}
+  @page{size:landscape;margin:.4in}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Rebecca Graham — Entire Family Lineage</h1>
+  <span class="legend">All known branches · Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom</span>
+  <span class="spacer"></span>
+  <span class="controls">
+    <button id="fit" type="button">Fit whole tree</button>
+    <button id="print" type="button">Print / Save PDF</button>
+  </span>
+</header>
+<div style="padding:.7rem 1rem;border-bottom:1px solid var(--line);background:#f3f6ea"><span style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)">Starting with</span><div style="font-size:1.6rem;font-weight:700;line-height:1.2">Rebecca Graham</div><div style="color:var(--muted)">Born Rebecca Sue Warren — her entire family lineage, Warren, Calvert, Shelleman, and Walters branches, and her children</div></div>
+<div id="viewport"><div id="canvas"></div></div>
+<script>
+"use strict";
+/* Entire family — 69 people in the tree space. Living: name/relationship only.
+   c(name, rel, dates, stamp) stamp: confirmed|probable|unknown|living|root */
+function c(name,rel,dates,stamp){return{name,rel,dates:dates||"",stamp:stamp||"confirmed"};}
+function couple(a,b,children,note){return{couple:[a,b],children:children||[],note:note||""};}
+function single(a,children,note){return{couple:[a],children:children||[],note:note||""};}
+
+const BRANCHES=[
+{title:"Warren & Calvert — Rebecca's father's family",roots:[
+ couple(c("William Wilson Calvert","Probably Ruth's father","Prob. 1882–1944","probable"),
+        c("Florence (Mason) Calvert","Probably Ruth's mother","Dates unconfirmed","probable"),[
+  couple(c("Ruth V. (Calvert) Erdman","Rebecca's grandmother","Prob. 1924–2000","probable"),
+         c("Harold L. Warren","Rebecca's grandfather","Dates unknown","unknown"),[
+    single(c("Lloyd H. Warren","Rebecca's father","1952–2023")),
+    single(c("Donna L. (Lauver) Sholly-Green","Lloyd's half-sister","1942–2014"))
+  ])
+ ]),
+ single(c("Lloyd H. Warren","Rebecca's father","1952–2023"),[
+  single(c("Rebecca Graham","Born Rebecca Sue Warren","","living"),[],"Rebecca and Seth Edward's children are in the children branch below."),
+  single(c("Scott Warren","Lloyd's son","Died before 2023"))
+ ],"Rebecca's mother Miriam is in the Shelleman branch.")
+]},
+{title:"Shelleman & Walters — Rebecca's mother's family",roots:[
+ couple(c("George L. Shelleman","Probably John W.'s father","Born about 1891","probable"),
+        c("Bertha M. (Hoffman) Shelleman","Probably John W.'s mother","Born about 1887","probable"),[
+  couple(c("John W. Shelleman","Rebecca's grandfather","Born about 1916 — died before 2026","probable"),
+         c("Romayne I. (Walters) Shelleman","Rebecca's grandmother","Died before 2026"),[
+    single(c("Miriam Shelleman","Rebecca's mother","Died before Feb. 2026","probable")),
+    single(c("Martha F. (Shelleman) Murtoff","Rebecca's aunt","1944–2026")),
+    single(c("Norma (Shelleman) Beamer","Rebecca's aunt","","living"))
+  ]),
+  single(c("Bertha M. (Shelleman) Byers","Probably John W.'s sister","1922–2018")),
+  single(c("Edgar Leroy Shelleman","Probably John W.'s brother","Prob. 1925–2004","probable")),
+  single(c("George “Ben” Shelleman","Probably John W.'s brother","Died before 2018")),
+  single(c("Goldie (Shelleman) Hess","Probably John W.'s sister","Died before 2018")),
+  single(c("Grace (Shelleman) Turner","Probably John W.'s sister","Died before 2018"))
+ ])
+]},
+{title:"Rebecca & Seth Edward — their children",roots:[
+ couple(c("Seth Edward Graham","Father","","living"),
+        c("Rebecca Graham","Mother — born Rebecca Sue Warren","","living"),[
+  single(c("Aybrahm Travis Graham","Son — co-root","","root")),
+  single(c("Jaxyn Graham","Son — co-root","","root"))
+ ]),
+ couple(c("Seth Edward Graham","Father","","living"),
+        c("Vicki Charissa Heth","Tyler's mother","","living"),[
+  single(c("Tyler James Graham","Seth Edward's son — brother","","living"))
+ ]),
+ couple(c("Rebecca Graham","Mother","","living"),
+        c("Tim Starner","Kayli & Destini's father","","living"),[
+  single(c("Kayli Jo Starner","Rebecca's daughter — sister","","living")),
+  single(c("Destini Maree Starner","Rebecca's daughter — sister","","living"))
+ ])
+]}
+];
+
+function cardEl(p){
+  const d=document.createElement("div");
+  d.className="card"+(p.stamp==="living"?" living":"")+(p.stamp==="root"?" root living":"")+
+    ((p.stamp==="probable"||p.stamp==="unknown")?" "+p.stamp:"");
+  d.innerHTML='<div class="rel"></div><div class="name"></div>'+(p.dates?'<div class="dates"></div>':"");
+  d.querySelector(".rel").textContent=p.rel;
+  d.querySelector(".name").textContent=p.name;
+  if(p.dates)d.querySelector(".dates").textContent=p.dates;
+  return d;
+}
+function nodeEl(n){
+  const li=document.createElement("li");
+  const wrap=document.createElement("span");wrap.className="couple";
+  n.couple.forEach((p,i)=>{
+    if(i){const plus=document.createElement("span");plus.className="plus";plus.textContent="+";wrap.appendChild(plus);}
+    wrap.appendChild(cardEl(p));
+  });
+  li.appendChild(wrap);
+  if(n.note){const note=document.createElement("div");note.className="note";note.textContent=n.note;li.appendChild(note);}
+  if(n.children.length){
+    const ul=document.createElement("ul");
+    n.children.forEach(ch=>ul.appendChild(nodeEl(ch)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+const canvas=document.getElementById("canvas");
+BRANCHES.forEach(b=>{
+  const sec=document.createElement("section");sec.className="branch";
+  const h=document.createElement("h2");h.textContent=b.title;sec.appendChild(h);
+  const ul=document.createElement("ul");ul.className="tree";
+  b.roots.forEach(r=>ul.appendChild(nodeEl(r)));
+  sec.appendChild(ul);canvas.appendChild(sec);
+});
+
+/* pan / zoom */
+const vp=document.getElementById("viewport"),cv=canvas;
+let scale=1,tx=0,ty=0;
+function apply(){cv.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";}
+function fit(){
+  const w=cv.scrollWidth,h=cv.scrollHeight,vw=vp.clientWidth,vh=vp.clientHeight;
+  scale=Math.min(vw/w,vh/h,1);tx=Math.max(0,(vw-w*scale)/2);ty=0;apply();
+}
+document.getElementById("fit").addEventListener("click",fit);
+document.getElementById("print").addEventListener("click",()=>window.print());
+let drag=null;
+vp.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,tx,ty};vp.setPointerCapture(e.pointerId);});
+vp.addEventListener("pointermove",e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();});
+vp.addEventListener("pointerup",()=>drag=null);
+vp.addEventListener("wheel",e=>{e.preventDefault();
+  const f=e.deltaY<0?1.1:0.9,ns=Math.min(3,Math.max(.1,scale*f));
+  const r=vp.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;apply();
+},{passive:false});
+let pinch=null;
+vp.addEventListener("touchmove",e=>{
+  if(e.touches.length===2){e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pinch){scale=Math.min(3,Math.max(.1,scale*d/pinch));apply();}
+    pinch=d;}
+},{passive:false});
+vp.addEventListener("touchend",()=>pinch=null);
+window.addEventListener("resize",fit);
+fit();
+</script>
+</body>
+</html>

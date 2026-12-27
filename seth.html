@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seth Edward Graham — Entire Family Lineage</title>
+<meta name="description" content="Seth Edward Graham's entire family lineage. Living relatives shown by name only.">
+<style>
+:root{--paper:#f7f1e3;--ink:#3b2f23;--muted:#7a6a55;--accent:#8a5a2b;--accent2:#5d7247;--card:#fffdf7;--line:#c9b48c}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Iowan Old Style','Times New Roman',serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:3px double var(--line);background:rgba(247,241,227,.97);z-index:5}
+header h1{font-size:1.25rem;margin:0;font-weight:600}
+header .spacer{flex:1}
+header a,header button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.35rem .8rem;text-decoration:none;cursor:pointer}
+header a:hover,header button:hover{border-color:var(--accent)}
+.legend{font-size:.78rem;color:var(--muted)}
+#viewport{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 0%,#fff8e8 0%,var(--paper) 70%)}
+#viewport:active{cursor:grabbing}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;padding:1.5rem;display:flex;gap:3rem;align-items:flex-start;min-width:min-content}
+.branch>h2{font-size:1.05rem;margin:0 0 .8rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:.3rem;white-space:nowrap}
+ul.tree,ul.tree ul{list-style:none;margin:0;padding-left:1.6rem;position:relative}
+ul.tree{padding-left:0}
+ul.tree ul::before{content:"";position:absolute;left:.55rem;top:0;bottom:.9rem;border-left:2px solid var(--line)}
+ul.tree li{position:relative;padding:.28rem 0 .28rem .4rem}
+ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;width:1.05rem;border-top:2px solid var(--line)}
+.card{display:inline-block;background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;padding:.45rem .7rem;min-width:11rem;max-width:15rem;box-shadow:0 1px 3px rgba(90,65,30,.12);vertical-align:top}
+.card .name{font-weight:700;line-height:1.25}
+.card .rel{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card .dates{font-size:.8rem;color:#5c4b34}
+.card.probable,.card.unknown{border-style:dashed}
+.card.living{background:#f3f6ea;border-color:var(--accent2)}
+.card.root{border:2.5px solid var(--accent2);background:#f3f6ea}
+.couple{display:inline-flex;gap:.45rem;align-items:stretch;flex-wrap:nowrap}
+.plus{align-self:center;color:var(--muted);font-weight:700}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:.2rem 0 .4rem .4rem;max-width:20rem}
+@media print{
+  header .controls{display:none}
+  body{display:block;background:#fff}
+  #viewport{overflow:visible;position:static}
+  #canvas{position:static;transform:none!important;padding:.5rem;flex-wrap:wrap}
+  @page{size:landscape;margin:.4in}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seth Edward Graham — Entire Family Lineage</h1>
+  <span class="legend">All known branches · Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom</span>
+  <span class="spacer"></span>
+  <span class="controls">
+    <button id="fit" type="button">Fit whole tree</button>
+    <button id="print" type="button">Print / Save PDF</button>
+  </span>
+</header>
+<div style="padding:.7rem 1rem;border-bottom:1px solid var(--line);background:#f3f6ea"><span style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)">Starting with</span><div style="font-size:1.6rem;font-weight:700;line-height:1.2">Seth Edward Graham</div><div style="color:var(--muted)">His entire family lineage — Graham, Nelson, Ferguson, and McCord branches, and his children</div></div>
+<div id="viewport"><div id="canvas"></div></div>
+<script>
+"use strict";
+/* Entire family — 69 people in the tree space. Living: name/relationship only.
+   c(name, rel, dates, stamp) stamp: confirmed|probable|unknown|living|root */
+function c(name,rel,dates,stamp){return{name,rel,dates:dates||"",stamp:stamp||"confirmed"};}
+function couple(a,b,children,note){return{couple:[a,b],children:children||[],note:note||""};}
+function single(a,children,note){return{couple:[a],children:children||[],note:note||""};}
+
+const BRANCHES=[
+{title:"Graham & Nelson — Crawford County to San Diego",roots:[
+ couple(c("Frederick Waldo Graham","Great-grandfather","Dates unknown — Meadville, PA","unknown"),
+        c("? Graham","Great-grandmother","Name unknown","unknown"),[
+  couple(c("John Bernard Graham","Grandfather","Prob. 1918–1998","probable"),
+         c("Dorothy Bertha (Nelson) Graham","Grandmother","1918–1987"),[
+    single(c("James Richard Graham","Uncle — “The Llama Man”","Prob. 1938–2006","probable"),[
+      couple(c("Hans Corey Graham","James Richard's son","Confirmed — Ed-confirmed","living"),
+             c("Brenda Graham","Hans's wife — not Marcia's daughter Brenda","Confirmed — Ed-confirmed","living"),[
+        single(c("Amanda Graham","Hans's daughter","Confirmed — Ed-confirmed","living"))
+      ]),
+      single(c("Carrie Lynn Graham","James Richard's daughter","Confirmed — Ed-confirmed","living")),
+      single(c("Sheri Lynn Graham","James Richard's daughter","Confirmed — Ed-confirmed","living")),
+      single(c("Gay Lynn Graham","James Richard's daughter","Confirmed — Ed-confirmed","living"))
+    ]),
+    couple(c("John Michael “Mike” Graham","Father","1944–2018"),
+           c("Margaret Anne Kiehl","Mother","1949–2017"),[
+      single(c("Larue Stamp","Mike's child","","living")),
+      single(c("Wendy Graham","Mike's child","","living")),
+      single(c("Johnny Graham","Mike's child","","living")),
+      single(c("Jim Graham","Seth Edward's brother","","living")),
+      single(c("Tim Graham","Mike's child","","living")),
+      single(c("Seth Edward Graham","Mike & Margaret's son","","living"),[],"Seth Edward and Rebecca's children are in the children branch below.")
+    ]),
+    single(c("Marcia Elaine (Graham) Maxwell","Aunt","1947–2025"),[
+      single(c("Brenda Dawn (Allen) Morgan","Marcia's daughter","1964–2014")),
+      single(c("Jaymie Thomas","Marcia's daughter","","living")),
+      single(c("Charles Allen","Marcia's son","","living"))
+    ])
+  ],"Dorothy's parents: Clarence & Lucy Nelson, below."),
+  couple(c("Frederick Alan Graham","Great-uncle — John Bernard's brother","1916–1968"),
+         c("Ruby Mae (Ferguson) Graham","Great-aunt by marriage","1917–1999"),[
+    single(c("Thomas Graham","Frederick's son — Ed remembers","Dates unknown","unknown")),
+    single(c("Don Allan Graham","Frederick & Ruby's son","1943–2023")),
+    single(c("Beverly (Graham) Zilio","Frederick & Ruby's daughter","Died before 2023")),
+    single(c("Elaine Graham","Frederick & Ruby's daughter","","living"),[],"Married name “Jury” in Don's obituary is unconfirmed by family.")
+  ],"Ruby's parents and siblings: Ferguson branch, below.")
+ ]),
+ couple(c("Clarence Nelson","Great-grandfather","Born about 1892 — Dicksonburg, PA","probable"),
+        c("Lucy Nelson","Great-grandmother","Born about 1898","probable"),[
+  single(c("Dorothy Bertha (Nelson) Graham","Daughter — see above","1918–1987","probable")),
+  single(c("Marcia Nelson","Probably Dorothy's sister","Born about 1921","probable")),
+  single(c("James Nelson","Probably Dorothy's brother","Dates unknown","unknown"))
+ ])
+]},
+{title:"Ferguson — Ruby's family",roots:[
+ couple(c("Carl Ferguson","Ruby's father","1889–1944"),
+        c("Marjorie Alvira (Howard) Ferguson","Ruby's mother","1892–1980"),[
+  single(c("Ruth E. (Ferguson) Thompson","Ruby's sister","1914–1989")),
+  single(c("Ruby Mae (Ferguson) Graham","Daughter — see Graham branch","1917–1999")),
+  single(c("Charles Alton Ferguson","Ruby's brother","Born about 1918–19","unknown")),
+  single(c("Pauline (Ferguson) Dearborn","Ruby's sister","1927–2015")),
+  single(c("Carlene J. Ferguson","Ruby's sister","Born about 1927–28","unknown")),
+  single(c("Hazel R. (Ferguson) Gosney","Ruby's sister","1930–2014"))
+ ])
+]},
+{title:"McCord — Margaret's family",roots:[
+ couple(c("Henry H. McCord","Margaret's father","Dates unknown","unknown"),
+        c("Ann McCord","Margaret's mother","Dates unknown","unknown"),[
+  single(c("Margaret Anne Kiehl","Seth Edward's mother","1949–2017"))
+ ])
+]},
+{title:"Seth Edward & Rebecca — their children",roots:[
+ couple(c("Seth Edward Graham","Father","","living"),
+        c("Rebecca Graham","Mother — born Rebecca Sue Warren","","living"),[
+  single(c("Aybrahm Travis Graham","Son — co-root","","root")),
+  single(c("Jaxyn Graham","Son — co-root","","root"))
+ ]),
+ couple(c("Seth Edward Graham","Father","","living"),
+        c("Vicki Charissa Heth","Tyler's mother","","living"),[
+  single(c("Tyler James Graham","Seth Edward's son — brother","","living"))
+ ]),
+ couple(c("Rebecca Graham","Mother","","living"),
+        c("Tim Starner","Kayli & Destini's father","","living"),[
+  single(c("Kayli Jo Starner","Rebecca's daughter — sister","","living")),
+  single(c("Destini Maree Starner","Rebecca's daughter — sister","","living"))
+ ])
+]}
+];
+
+function cardEl(p){
+  const d=document.createElement("div");
+  d.className="card"+(p.stamp==="living"?" living":"")+(p.stamp==="root"?" root living":"")+
+    ((p.stamp==="probable"||p.stamp==="unknown")?" "+p.stamp:"");
+  d.innerHTML='<div class="rel"></div><div class="name"></div>'+(p.dates?'<div class="dates"></div>':"");
+  d.querySelector(".rel").textContent=p.rel;
+  d.querySelector(".name").textContent=p.name;
+  if(p.dates)d.querySelector(".dates").textContent=p.dates;
+  return d;
+}
+function nodeEl(n){
+  const li=document.createElement("li");
+  const wrap=document.createElement("span");wrap.className="couple";
+  n.couple.forEach((p,i)=>{
+    if(i){const plus=document.createElement("span");plus.className="plus";plus.textContent="+";wrap.appendChild(plus);}
+    wrap.appendChild(cardEl(p));
+  });
+  li.appendChild(wrap);
+  if(n.note){const note=document.createElement("div");note.className="note";note.textContent=n.note;li.appendChild(note);}
+  if(n.children.length){
+    const ul=document.createElement("ul");
+    n.children.forEach(ch=>ul.appendChild(nodeEl(ch)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+const canvas=document.getElementById("canvas");
+BRANCHES.forEach(b=>{
+  const sec=document.createElement("section");sec.className="branch";
+  const h=document.createElement("h2");h.textContent=b.title;sec.appendChild(h);
+  const ul=document.createElement("ul");ul.className="tree";
+  b.roots.forEach(r=>ul.appendChild(nodeEl(r)));
+  sec.appendChild(ul);canvas.appendChild(sec);
+});
+
+/* pan / zoom */
+const vp=document.getElementById("viewport"),cv=canvas;
+let scale=1,tx=0,ty=0;
+function apply(){cv.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";}
+function fit(){
+  const w=cv.scrollWidth,h=cv.scrollHeight,vw=vp.clientWidth,vh=vp.clientHeight;
+  scale=Math.min(vw/w,vh/h,1);tx=Math.max(0,(vw-w*scale)/2);ty=0;apply();
+}
+document.getElementById("fit").addEventListener("click",fit);
+document.getElementById("print").addEventListener("click",()=>window.print());
+let drag=null;
+vp.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,tx,ty};vp.setPointerCapture(e.pointerId);});
+vp.addEventListener("pointermove",e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();});
+vp.addEventListener("pointerup",()=>drag=null);
+vp.addEventListener("wheel",e=>{e.preventDefault();
+  const f=e.deltaY<0?1.1:0.9,ns=Math.min(3,Math.max(.1,scale*f));
+  const r=vp.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;apply();
+},{passive:false});
+let pinch=null;
+vp.addEventListener("touchmove",e=>{
+  if(e.touches.length===2){e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pinch){scale=Math.min(3,Math.max(.1,scale*d/pinch));apply();}
+    pinch=d;}
+},{passive:false});
+vp.addEventListener("touchend",()=>pinch=null);
+window.addEventListener("resize",fit);
+fit();
+</script>
+</body>
+</html>
