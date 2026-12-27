@@ -33,7 +33,7 @@ Everything lives in the `<script>` at the bottom of `index.html`:
 - Living people: **name and relationship only** — no birthdates, towns,
   addresses, schools, photos, or contact details. Jaxyn is a minor: name only.
 - The Kiehl family is omitted by Ed's direction; Margaret Anne Kiehl appears
-  only as Ed's mother.
+  only as Seth Edward's mother.
 - James Richard Graham's children: Ed lifted the stop Dec 26, 2026 and
   confirmed son Hans Corey Graham (daughter Amanda Graham) and daughters
   Carrie Lynn, Sheri Lynn, and Gay Lynn Graham, plus Hans's wife Brenda
@@ -108,7 +108,7 @@ No children linked on memorial. Aybrahm co-root and prior removal preserved.
 
 Updated December 26, 2026 (night): added `family.html` — the entire
 family tree, all known branches (Graham/Nelson, Ferguson, McCord,
-Warren/Calvert, Shelleman/Walters, and Ed & Becky's children), grouped
+Warren/Calvert, Shelleman/Walters, and Seth Edward & Becky's children), grouped
 by branch with connector lines, pan/zoom, and Print / Save PDF. Living
 relatives name/relationship only; dashed cards are probable/unknown.
 Linked as "Entire family tree" from index.html and tree.html nav, and
@@ -121,3 +121,5 @@ Updated December 26, 2026 (late): removed the "Direct lineage tree" and
 "Full family history" links from family.html at Ed's request, so people
 sent the entire-family page are not linked through to tree.html or
 index.html. Fit and Print / Save PDF controls remain.
+
+Updated December 26, 2026 (late): Seth Edward Graham display name used on the family trees per his request (person/node labels and Seth Edward & Becky branch); historical "Ed confirmed" provenance wording retained.
