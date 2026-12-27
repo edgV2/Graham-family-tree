@@ -251,7 +251,7 @@ probable-strong son of George L. Shelleman + Bertha M. Hoffman (1940 Tyrone,
 Adams County census group); siblings Bertha Byers (confirmed daughter),
 Edgar (1925–2004), George F./"Ben" (unresolved), Goldie R. (b. about 1931),
 Grace Turner (unproven). George L.'s parents are a Probable lead only —
-George William Shelleman (b. about 1863 PA, d. about 1932) + Emma Caroline
+William Shelleman (Co. K, 184th PA, d. before 25 Sep 1902) + Emma Caroline
 Mickley (1866–1951, Adams County) — dashed/questioned, not confirmed;
 Maryland birth for George L. NOT confirmed. Bertha Hoffman and Romayne
 Walters parents unknown (Ed spells Romayne; records may show Romaine).
