@@ -54,7 +54,7 @@ Updated December 26, 2026 (evening): Romayne (Walters) Shelleman spelling
 corrected per Ed (records may show Romaine); Norma Beamer, Martha/Miriam
 confirmations, Ruth V. Calvert maiden name, George L. Shelleman and Bertha M.
 Hoffman as probable-strong parents of John W., Marcia's children Brenda,
-Jaymie, and Charles (living, name only), and Marco Antonio Flores folded in.
+Jaymie, and Charles (living, name only) folded in.
 Republished to https://edgv2.github.io/Graham-family-tree/ .
 
 Updated December 26, 2026 (late evening): Ruby M. Ferguson Graham research
@@ -87,3 +87,6 @@ its own copy of the pedigree data — update both files when the tree changes.
 Updated December 26, 2026 (night): Aybrahm Travis Graham placed at the root
 of the tree alongside his brother Jaxyn as co-root (Ed's request) on both
 index.html and tree.html; living name/relationship only, no birthdates.
+
+Updated December 26, 2026 (night): removed one extended-family person from
+the tree entirely per Ed's direction; do not re-add.
