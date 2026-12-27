@@ -373,3 +373,12 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
   index year-by-year "Warren, Bruce", Grace/Emma Jane survivor lists.
   Collapsible toggles preserved closed by default; family.html documents
   link only; seth/rebecca standalone except documents.
+- Bonnie Arndt / Harry Wise added Dec. 27, 2026 (Ed remembers): Bonnie
+  Arndt is Ruth Virginia (Calvert) Warren Erdman's daughter; her father
+  was Harry Wise (dates unknown). Added to family/rebecca sibling list,
+  index Ruth card, and a documents.html Harry Wise section with the 1981
+  photo (Kathy Carballo Facebook post Dec. 25, 2015, "1981 I believe";
+  Harry Wise seated in red shirt, woman in white and two boys in vests
+  with medals unidentified, not guessed; screenshot UI cropped,
+  optimized copy assets/docs/harry-wise-1981.jpg, embedded in
+  documents.html).
