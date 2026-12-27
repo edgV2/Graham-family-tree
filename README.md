@@ -34,10 +34,11 @@ Everything lives in the `<script>` at the bottom of `index.html`:
   addresses, schools, photos, or contact details. Jaxyn is a minor: name only.
 - The Kiehl family is omitted by Ed's direction; Margaret Anne Kiehl appears
   only as Ed's mother.
-- James Richard Graham's children: Ed lifted the stop Dec 26, 2026 for
-  obituary-listed children only; his Union-Tribune obituary (Dec 31, 2006,
-  via Legacy pid 20504440) names none in the accessible text, so none are
-  included. Full print text would settle it.
+- James Richard Graham's children: Ed lifted the stop Dec 26, 2026 and
+  confirmed son Hans Corey Graham (daughter Amanda Graham) and daughters
+  Carrie Lynn, Sheri Lynn, and Gay Lynn Graham — living, name only. His
+  Union-Tribune obituary (Dec 31, 2006, via Legacy pid 20504440) names no
+  children in the accessible text.
 - Every factual claim keeps its confidence stamp; when research upgrades a
   "probable" to "confirmed," update the stamp and add the source link.
 
