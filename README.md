@@ -143,3 +143,5 @@ Ed wrote.
 Updated December 26, 2026 (late): Jim Graham's children Jimmy Graham, John Graham, and Patience Graham added — living name/relationship only, Confirmed (Ed-confirmed). Mother not stated.
 Updated December 26, 2026 (late): Johnny Graham's children Emily Graham, Randi Graham, Amber Graham, and Ashley Graham added — living name/relationship only, Confirmed (Ed-confirmed). Mother not stated.
 Updated December 26, 2026 (late): Tim Graham displayed as Tim "Shannon" Graham (goes by Shannon); his children Micah Graham, David Graham, and Tim Graham added — living name/relationship only, Confirmed (Ed-confirmed). Mother not stated.
+Updated December 26, 2026 (late): Kathy Graham (Jim's wife, mother of Jimmy/John/Patience) and Mari Knorr Graham (Shannon's wife, mother of Micah/David/Tim) added — living name/relationship only, Confirmed (Ed-confirmed).
+Updated December 26, 2026 (late): Marlo Knorr added as mother of Emily and Randi Graham only, never married to Johnny Graham; not assumed mother of Amber/Ashley. Distinct spelling from Mari Knorr Graham. Living name/relationship only, Confirmed (Ed-confirmed).
