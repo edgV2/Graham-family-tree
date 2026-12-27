@@ -345,3 +345,31 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
   Warren household Shippensburg for Bruce; county marriage records
   Bruce/Harold + Ruth. Collapsible top-text toggles preserved, closed by
   default.
+
+- Ed's corrections propagated Dec. 27, 2026 (supersedes Harold/Ruth
+  entries above where they conflict): Ruth Virginia (Calvert) Warren
+  Erdman's identity and Erdman married name Confirmed (Ed); dates
+  probable-strong, parents probable, Norman Erdman as the Erdman husband
+  probable-strong. Ruth Confirmed mother of Lloyd, Sherri/Sherry, and Joe
+  (Ed: Ruth + Harold = Lloyd; Ruth + Bruce, Harold's brother, =
+  Sherri/Joe; marriage not assumed) and of Donna (her obituary);
+  Stephen/Gary probable-strong. Harold Leeroy Warren (1925 Shippensburg–
+  1998) downgraded to candidate/contested/unproven same-name match for
+  Lloyd's father Harold L. Warren — Ed doubts it; Harry W./Roxanna Wolfe,
+  Grace, Emma Jane, and Oren are a candidate branch, not Lloyd's proven
+  paternal line; Bruce's parents unknown (not Harry/Roxanna's son on any
+  record). Candidate obituary preview fragments added (Sentinel Apr. 3,
+  1998 p.14): retired Letterkenny Army Depot 1987 after 37 years, NARFE,
+  Carlisle Moose Lodge 761, Protestant, 243 E. King fragment, "Surviving
+  are a son, Harold…" (possible son Harold not documented, not added).
+  Census hunt Dec. 27, 2026 negative: no Harry/Roxanna household
+  1910–1950 in free sources, no Bruce household tied to the family;
+  Bruce R. Warren b.~1893 Southampton Twp, Franklin County, 1940 is a
+  different older man — do not merge. Next: full Sentinel texts (Harold
+  Apr. 3, 1998 p.14 survivor list; Ruth Apr. 11, 2000; Ruth R. Jul. 19,
+  2000), marriage records Harold+Ruth and Bruce+Ruth, Lloyd's birth
+  record, FamilySearch census (free account) Harry/Roxanna + anchors,
+  NARA 1950 Harold/Bruce/Harry heads Cumberland/Franklin/Perry, Gardner
+  index year-by-year "Warren, Bruce", Grace/Emma Jane survivor lists.
+  Collapsible toggles preserved closed by default; family.html documents
+  link only; seth/rebecca standalone except documents.
