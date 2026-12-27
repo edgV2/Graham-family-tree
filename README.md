@@ -100,3 +100,12 @@ siblings Ruth E. Ferguson Thompson (1914–1989), Pauline Ferguson Dearborn
 (1927–2015), Hazel R. Ferguson Gosney (1930–2014). Census siblings
 Charles/C. Alton and Carlene J. not linked there — kept, discrepancy flagged.
 No children linked on memorial. Aybrahm co-root and prior removal preserved.
+
+Updated December 26, 2026 (night): added `family.html` — the entire
+family tree, all known branches (Graham/Nelson, Ferguson, McCord,
+Warren/Calvert, Shelleman/Walters, and Ed & Becky's children), grouped
+by branch with connector lines, pan/zoom, and Print / Save PDF. Living
+relatives name/relationship only; dashed cards are probable/unknown.
+Linked as "Entire family tree" from index.html and tree.html nav, and
+from the top of the Graham Family Tree space. Note: family.html carries
+its own branch data copy to update alongside index.html and tree.html.
