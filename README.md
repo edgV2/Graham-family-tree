@@ -382,3 +382,6 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
   with medals unidentified, not guessed; screenshot UI cropped,
   optimized copy assets/docs/harry-wise-1981.jpg, embedded in
   documents.html).
+- Bonnie Arndt confirmed living Dec. 27, 2026 (Ed): Becky's aunt,
+  Lloyd's sister; name-only on public pages. Woman/boys in Harry Wise
+  photo unidentified — Ed has no idea, not pursued.
