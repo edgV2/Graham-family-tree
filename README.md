@@ -316,3 +316,32 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
   links, and stamps preserved inside. In-page anchors into a closed block
   auto-open it; printing expands the blocks and restores them after.
   documents.html unchanged (no tree; person anchors untouched).
+
+- Warren findings folded in Dec. 27, 2026 (supersedes the two Harold
+  entries above where they conflict): Ed named the brother — Bruce Warren
+  was Sherri (Ed spelling; records Sherry Warren Troupe) and Joe Warren's
+  dad (Ed remembers); Harold was Lloyd's father only; Oren Charles not
+  assumed. Bruce added as a person on index/tree/family/rebecca/documents
+  with no invented dates or marriage to Ruth; no record found yet ties him
+  to Harold/Harry/Roxanna/Ruth/Sherri/Joe; "Bruce" may be a middle
+  name/nickname. Ruth Calvert Erdman probable-strong mother of all six
+  (Donna, Stephen, Gary, Sherri/Sherry, Lloyd, Joe) from her Sentinel
+  obituary index Apr. 10–11, 2000 + Donna L. Sholly-Green (1942–2014)
+  obituary confirming Donna's parents Donald Lauver + Ruth Calvert Erdman
+  and siblings Sherry/Steve/Gary/Lloyd/Joe; Norman Erdman probable-strong
+  final husband; Donald Lauver confirmed Donna's father, probable Lauver
+  husband (Stephen/Gary father probable only). Sibling group added to
+  family/rebecca (living Sherri/Joe name-only); Donna card added to index;
+  Ruth/Donna + Bruce sections added to documents.html. Harold obituary
+  Sentinel Apr. 3, 1998, only indexed relatives Harry W. Warren, Roxanna
+  Wolfe Warren, Ruth R. Warren; Ruth R. (84, obituary indexed Jul. 19,
+  2000) is NOT Ruth Calvert — wife or older sister still a mystery, not
+  assigned. No WWII vet tag in index (weak negative only). Harold probable
+  siblings now Grace A. Warren Bowers (1909–1990), Emma Jane Warren Martin
+  Clendening (1920–1993), Oren Charles Warren (1934–1975); parents Harry W.
+  + Roxanna Wolfe Warren probable. Next: full Sentinel texts Ruth Apr. 11,
+  2000 / Harold Apr. 3, 1998 / Ruth R. Jul. 19, 2000 (GenealogyBank/
+  Newspapers.com or CCHS/Gardner microfilm); 1930/1940/1950 census Harry
+  Warren household Shippensburg for Bruce; county marriage records
+  Bruce/Harold + Ruth. Collapsible top-text toggles preserved, closed by
+  default.
