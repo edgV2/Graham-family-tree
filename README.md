@@ -260,3 +260,21 @@ name-only; Joshua J. Traxler preserved as Rebecca's maternal half-brother.
 
 
 Updated December 27, 2026: Elaine Jury deep research. Probable-strong Michigan match: Elaine Graham Jury, wife of Theodore John "Ted" Jury (Mary Lou Jury 2018 obituary, Utica MI; grandchildren Matthew & Andrew Jury), matching Don Allan Graham obituary sister Elaine Jury (Ted) and Elaine Graham age. No primary record yet ties Michigan Elaine to Frederick Alan/Ruby; Ted/Matthew/Andrew added probable living name-only on family/seth/index. No contact details.
+
+Updated December 27, 2026: Civil War ancestors research. Probable-strong:
+George Phillips Calvert (Rebecca's 3x great-grandfather), Pvt. Co. D, 20th PA
+Cavalry/181st Regiment, mustered 27 Feb. 1864, not on muster-out roll,
+reported died 9 Feb. 1865; sons George and William admitted to PA Soldiers'
+Orphan Schools, Harrisburg, 7 Sep. 1865. Death place/cause/burial unknown —
+NOT stated killed in battle; regiment at New Market/Piedmont/Lynchburg/
+Kernstown etc., his personal presence unproven. Next: pension T288/T289,
+orphan-school application. William J. Graham and Josiah Newbury probable did
+not serve (1888 Mercer sketches silent, farming); same-name traps ruled out
+(Wm J. Graham 57th PA d.1864, 85th PA d.1863; Josiah Newbury 1st Sgt Co. B
+5th PA Reserves was a Northumberland cousin). Nelson/Bub,
+Shelleman/Walters/Hoffman, McCord: no proven Civil War ancestor yet; unlinked
+leads Francis Nelson (Gettysburg wounded), William Shelleman (184th PA),
+George A. Derstine (Harrisburg, Co. B 10th US Inf., widow pension) NOT added
+as ancestors. Todd brothers Hugh/William/Robert and Kelty Arthur/Thomas I.
+unknown. Civil War section added to index/family/seth/rebecca as appropriate;
+living name-only.
