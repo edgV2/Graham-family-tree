@@ -177,3 +177,6 @@ Updated December 27, 2026: Henry/Ann McCord research pass.
   Living people remain name/relationship only.
 
 Updated December 27, 2026: Henry H. McCord confirmed (Ed-confirmed) — Nov 20, 1918, Kentucky – Nov 1, 1977, San Diego County; stamp upgraded from probable-strong to Confirmed in space and index/family/seth/tree. Ann McCord: Ed believes she was born in Maryland but is not sure — recorded Ed-remembers, uncertain; research check Dec 27, 2026 found no corroborating Maryland birth record for Anne K. McCord b. Mar 26, 1923 (Dignity listing gives no birthplace; maiden name unknown, needed for a birth search). Ann remains probable candidate.
+
+## Update Dec 27, 2026 — John Calvin Graham / Newberry
+Ed found FamilySearch GST5-LTT. Added William J. Graham + Lavina Jane Kelty, John Calvin Graham (1857–1951) + Ceccelia Jane Newberry (1858–1940, J.J. Newberry's aunt), John Calvin's siblings, and Frederick Waldo's siblings; Frederick Waldo updated 1886–1967. Probable-strong compiled tree (15 sources, 12 behind sign-in); marriage corroborated by 1888 History of Mercer County.
