@@ -257,3 +257,6 @@ Maryland birth for George L. NOT confirmed. Bertha Hoffman and Romayne
 Walters parents unknown (Ed spells Romayne; records may show Romaine).
 12 new deceased probable people on index/family/rebecca, all dashed; living
 name-only; Joshua J. Traxler preserved as Rebecca's maternal half-brother.
+
+
+Updated December 27, 2026: Elaine Jury deep research. Probable-strong Michigan match: Elaine Graham Jury, wife of Theodore John "Ted" Jury (Mary Lou Jury 2018 obituary, Utica MI; grandchildren Matthew & Andrew Jury), matching Don Allan Graham obituary sister Elaine Jury (Ted) and Elaine Graham age. No primary record yet ties Michigan Elaine to Frederick Alan/Ruby; Ted/Matthew/Andrew added probable living name-only on family/seth/index. No contact details.
