@@ -83,3 +83,7 @@ PDF button, no stories or research notes) for sending to family. Linked from
 the top nav of `index.html` as "Tree only / full-screen tree". Direct link:
 https://edgv2.github.io/Graham-family-tree/tree.html . Note: tree.html carries
 its own copy of the pedigree data — update both files when the tree changes.
+
+Updated December 26, 2026 (night): Aybrahm Travis Graham placed at the root
+of the tree alongside his brother Jaxyn as co-root (Ed's request) on both
+index.html and tree.html; living name/relationship only, no birthdates.

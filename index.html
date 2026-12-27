@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Graham Family Tree — Jaxyn's Roots</title>
+<title>The Graham Family Tree — Aybrahm and Jaxyn's Roots</title>
 <meta name="description" content="A family history for Jaxyn: the Graham, Nelson, Ferguson, Howard, McCord, Warren, Shelleman, Walters, Hoffman, and Calvert lines, from Crawford County, Pennsylvania, to San Diego, with sources and honest labels for what is known, probable, remembered, and still a mystery. Living relatives are shown by name only.">
 <style>
 :root{
@@ -125,7 +125,7 @@ dialog ul{padding-left:1.2rem}
 <header class="hero">
   <div class="eyebrow">A family history, still being written</div>
   <h1>The Graham Family Tree</h1>
-  <p>Jaxyn's roots — Crawford County, Pennsylvania, and San Diego backcountry, a park
+  <p>Aybrahm and Jaxyn's roots — Crawford County, Pennsylvania, and San Diego backcountry, a park
   ranger, a dog catcher, and a man they called the Llama Man. Every claim here
   wears a stamp saying how we know it, because a family story is only worth
   passing down if it's honest.</p>
@@ -154,13 +154,13 @@ dialog ul{padding-left:1.2rem}
 <main>
 
 <section id="siblings">
-  <h2>Jaxyn's Brothers and Sisters</h2>
-  <p>Jaxyn doesn't stand at the root alone. These are his brothers and sisters —
+  <h2>Aybrahm and Jaxyn's Brothers and Sisters</h2>
+  <p>Aybrahm and Jaxyn stand together at the root of this tree. These are their brothers and sisters —
   shown by name and relationship only, by family rule for the living.</p>
   <div class="siblings">
     <div class="sibling">
       <div class="name">Aybrahm Travis Graham</div>
-      <div class="rel">Brother — Ed and Becky's son</div>
+      <div class="rel">Brother — co-root of the tree, Ed and Becky's son</div>
     </div>
     <div class="sibling">
       <div class="name">Tyler James Graham</div>
@@ -179,13 +179,13 @@ dialog ul{padding-left:1.2rem}
 
 <section id="tree">
   <h2>The Tree</h2>
-  <p>Jaxyn at the root, his ancestors branching to the right — his father's
-  Graham, Nelson, and McCord lines above, his mother's Warren, Shelleman,
+  <p>Aybrahm and Jaxyn at the root together, their ancestors branching to the right — their father's
+  Graham, Nelson, and McCord lines above, their mother's Warren, Shelleman,
   Walters, Hoffman, and Calvert lines below. Scroll sideways to walk back
   through the generations.</p>
   <div class="tree-wrap">
     <div class="gen-labels" aria-hidden="true">
-      <span>Jaxyn</span><span>Parents</span><span>Grandparents</span>
+      <span>Aybrahm &amp; Jaxyn</span><span>Parents</span><span>Grandparents</span>
       <span>Great-grandparents</span><span>Great-great-grandparents</span>
     </div>
     <div class="tree" id="pedigree"></div>
@@ -464,7 +464,9 @@ dialog ul{padding-left:1.2rem}
 "use strict";
 /* Living people: name + relationship only. Deceased ancestors carry the detail. */
 const PEOPLE = {
-  jaxyn:{name:"Jaxyn",rel:"The root of the tree",living:true,root:true,
+  aybrahm:{name:"Aybrahm Travis Graham",rel:"Co-root — brother, Ed and Becky's son",living:true,root:true,
+    body:"<p>Aybrahm stands at the root of this tree alongside his brother Jaxyn.</p>"},
+  jaxyn:{name:"Jaxyn",rel:"Co-root — brother",living:true,root:true,
     body:"<p>This tree is for Jaxyn — so he knows the names, the places, and the stories he comes from.</p>"},
   ed:{name:"Ed Graham",rel:"Father",living:true,
     body:"<p>Jaxyn's father. The keeper of this tree and the source of many of its family memories.</p>"},
@@ -641,7 +643,9 @@ function nodeEl(tree){
   }
   return wrap;
 }
-document.getElementById("pedigree").appendChild(nodeEl(TREE));
+const prow=document.createElement("div");prow.style.display="flex";prow.style.alignItems="center";prow.style.gap=".6rem";
+prow.appendChild(cardEl("aybrahm"));prow.appendChild(nodeEl(TREE));
+document.getElementById("pedigree").appendChild(prow);
 
 const ext = document.getElementById("extended");
 EXTENDED.forEach(p=>{

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Graham Family Tree</title>
-<meta name="description" content="The Graham family tree — Jaxyn's roots. Living relatives shown by name only.">
+<meta name="description" content="The Graham family tree — Aybrahm and Jaxyn's roots. Living relatives shown by name only.">
 <style>
 :root{--paper:#f7f1e3;--ink:#3b2f23;--muted:#7a6a55;--accent:#8a5a2b;--accent2:#5d7247;--card:#fffdf7;--line:#c9b48c}
 *{box-sizing:border-box}
@@ -42,6 +42,8 @@ header a:hover,header button:hover{border-color:var(--accent)}
 .sibling .name{font-weight:700;line-height:1.25}
 .sibling .rel{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .rootrow{display:flex;align-items:center}
+.coroot{display:flex;flex-direction:column;align-items:center;gap:.4rem;margin-right:.6rem}
+.coroot .label{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);text-align:center}
 @media print{
   header .controls{display:none}
   body{display:block;background:#fff}
@@ -66,7 +68,8 @@ header a:hover,header button:hover{border-color:var(--accent)}
 <script>
 "use strict";
 const PEOPLE = {
-  jaxyn:{name:"Jaxyn",rel:"The root of the tree",living:true,root:true},
+  aybrahm:{name:"Aybrahm Travis Graham",rel:"Co-root — brother, Ed and Becky's son",living:true,root:true},
+  jaxyn:{name:"Jaxyn",rel:"Co-root — brother",living:true,root:true},
   ed:{name:"Ed Graham",rel:"Father",living:true},
   becky:{name:"Becky Graham",rel:"Mother",living:true,sub:"born Rebecca Sue Warren"},
   mike:{name:"John Michael \u201CMike\u201D Graham",rel:"Paternal grandfather",
@@ -127,7 +130,6 @@ const TREE = ["jaxyn",
 ];
 
 const SIBLINGS=[
- ["Aybrahm Travis Graham","Brother — Ed and Becky's son"],
  ["Tyler James Graham","Brother — Ed's son"],
  ["Kayli Jo Starner","Sister — Becky's daughter"],
  ["Destini Maree Starner","Sister — Becky's daughter"]
@@ -150,12 +152,15 @@ function nodeEl(t){
   return w;
 }
 const sib=document.createElement("div");sib.className="siblings";
-sib.innerHTML='<div class="label">Jaxyn\'s brothers &amp; sisters</div>';
+sib.innerHTML='<div class="label">Their brothers &amp; sisters</div>';
 SIBLINGS.forEach(([n,r])=>{const d=document.createElement("div");d.className="sibling";
   d.innerHTML='<div class="name"></div><div class="rel"></div>';
   d.querySelector(".name").textContent=n;d.querySelector(".rel").textContent=r;sib.appendChild(d);});
 const rootrow=document.getElementById("rootrow");
 rootrow.appendChild(sib);
+const coroot=document.createElement("div");coroot.className="coroot";
+coroot.innerHTML='<div class="label">Co-roots — brothers</div>';coroot.appendChild(cardEl("aybrahm"));
+rootrow.appendChild(coroot);
 const tree=document.createElement("div");tree.className="tree";tree.appendChild(nodeEl(TREE));
 rootrow.appendChild(tree);
 
