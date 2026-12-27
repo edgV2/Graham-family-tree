@@ -58,7 +58,7 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
 <div id="viewport"><div id="canvas"></div></div>
 <script>
 "use strict";
-/* Entire family — 69 people in the tree space. Living: name/relationship only.
+/* Rebecca lineage. Living: name/relationship only; town only where an obituary gives it.
    c(name, rel, dates, stamp) stamp: confirmed|probable|unknown|living|root */
 function c(name,rel,dates,stamp){return{name,rel,dates:dates||"",stamp:stamp||"confirmed"};}
 function couple(a,b,children,note){return{couple:[a,b],children:children||[],note:note||""};}
@@ -92,13 +92,25 @@ const BRANCHES=[
         single(c("Lily Traxler","Joshua's child","Confirmed — Ed-confirmed","living"))
       ])
     ]),
-    single(c("Martha F. (Shelleman) Murtoff","Rebecca's aunt","1944–2026"),[
-      single(c("Mark Murtoff","Martha's son","Confirmed — Ed-confirmed","living")),
-      single(c("Ruth Murtoff Brown","Martha's daughter","Confirmed — Ed-confirmed","living"))
-    ]),
-    single(c("Norma (Shelleman) Beamer","Rebecca's aunt","","living"),[
+    couple(c("Martha F. (Shelleman) Murtoff","Rebecca's aunt","1944–2026"),
+           c("Doug M. Murtoff","Martha's husband","Confirmed — obituary","living"),[
+      couple(c("Ruth Murtoff Brown","Martha & Doug Murtoff's daughter — of Gardners","Confirmed — obituary","living"),
+             c("Dave Brown","Ruth Brown's husband — of Gardners","Confirmed — obituary","living")),
+      couple(c("Mark Murtoff","Martha & Doug Murtoff's son — of Gardners","Confirmed — obituary","living"),
+             c("Brenda Murtoff","Mark Murtoff's wife — of Gardners","Confirmed — obituary","living")),
+      couple(c("Nathaniel Brown","Martha Murtoff's grandchild","Confirmed — obituary","living"),
+             c("Jodi Brown","Nathaniel Brown's wife","Confirmed — obituary","living")),
+      couple(c("Monica Chilcote","Martha Murtoff's grandchild","Confirmed — obituary","living"),
+             c("James Chilcote","Monica Chilcote's husband","Confirmed — obituary","living")),
+      single(c("Selena Brown","Martha Murtoff's grandchild","Confirmed — obituary","living")),
+      couple(c("Mackenzie Harclerode","Martha Murtoff's grandchild","Confirmed — obituary","living"),
+             c("David Harclerode","Mackenzie Harclerode's husband","Confirmed — obituary","living")),
+      single(c("Travis Murtoff","Martha Murtoff's grandchild","Confirmed — obituary","living"))
+    ],"Grandchildren are Martha's, per her obituary; which of Ruth or Mark is each grandchild's parent is not stated there."),
+    couple(c("Norma (Shelleman) Beamer","Rebecca's aunt — of Biglerville","Confirmed — obituary","living"),
+           c("Donnie Beamer","Norma Beamer's husband — of Biglerville","Confirmed — obituary","living"),[
       single(c("Wes Lehman","Norma's son","Confirmed — Ed-confirmed","living"))
-    ])
+    ],"Wes Lehman's father is not stated; Donnie Beamer is shown as Norma's husband only.")
   ]),
   single(c("Bertha M. (Shelleman) Byers","Probably John W.'s sister","1922–2018")),
   single(c("Edgar Leroy Shelleman","Probably John W.'s brother","Prob. 1925–2004","probable")),

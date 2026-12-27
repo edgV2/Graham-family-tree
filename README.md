@@ -30,8 +30,10 @@ Everything lives in the `<script>` at the bottom of `index.html`:
 
 ## Privacy rules (do not break)
 
-- Living people: **name and relationship only** — no birthdates, towns,
-  addresses, schools, photos, or contact details. Jaxyn is a minor: name only.
+- Living people: **name and relationship only** — no birthdates,
+  addresses, schools, photos, or contact details; a town only where a
+  published obituary gives it (Ed's request, Dec 27, 2026). Jaxyn is a
+  minor: name only.
 - The Kiehl family is omitted by Ed's direction; Margaret Anne Kiehl appears
   only as Seth Edward's mother.
 - James Richard Graham's children: Ed lifted the stop Dec 26, 2026 and
@@ -208,3 +210,28 @@ Waldo spouse/death/burial still Unknown; Porterville Fred A. Graham
 d. Dec. 1967 conflicting-initial candidate, not merged; next record 1900
 Findley census. index.html, family.html, seth.html updated (family/seth/
 rebecca standalone, no cross-links; living name-only).
+
+Updated December 27, 2026: living Pennsylvania relatives added from
+published obituaries, all Confirmed (obituary) — living name/relationship
+only, with a town only where the obituary gives it (Ed's request; no
+addresses or phone numbers). Graham side (Don Allan Graham obituary,
+Royal-Coleman 2023; Darlene "Dolli" A. Graham obituary, Royal-Coleman
+July 10, 2025): Darlene "Dolli" A. (Denham) Graham (1946–2025, Don's
+wife), Dean Graham and wife Cindy Graham of Linesville, and Damian
+Graham (Don and Darlene's son, died before 2023). Their five
+grandchildren and nine great-grandchildren are unnamed in the
+obituaries and were not added. Shelleman/Murtoff side (Martha F.
+Murtoff obituary, Dugan, February 28, 2026): Doug M. Murtoff (Martha's
+husband), Ruth Brown and husband Dave Brown of Gardners, Mark Murtoff
+and wife Brenda Murtoff of Gardners, Martha's grandchildren Nathaniel
+Brown (wife Jodi), Monica Chilcote (husband James), Selena Brown,
+Mackenzie Harclerode (husband David), and Travis Murtoff (which of Ruth
+or Mark is each grandchild's parent is not stated, so none is assigned),
+and Norma Beamer and husband Donnie Beamer of Biglerville (Donnie is
+Norma's husband only, not assumed to be Wes Lehman's father; Wes's town
+is not added, and Joshua J. Traxler's town remains unknown). Miriam
+Jumper predeceased Martha, as already recorded. Elaine's married name
+"Jury" remains unconfirmed by the family and her husband Ted was not
+added. index.html, family.html, seth.html (Graham side), and
+rebecca.html (Murtoff/Beamer side) updated; tree.html (direct lineage
+only) unchanged. Tree space at 125 people / 203 facts.

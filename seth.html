@@ -58,7 +58,7 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
 <div id="viewport"><div id="canvas"></div></div>
 <script>
 "use strict";
-/* Entire family — 69 people in the tree space. Living: name/relationship only.
+/* Seth Edward lineage. Living: name/relationship only; town only where an obituary gives it.
    c(name, rel, dates, stamp) stamp: confirmed|probable|unknown|living|root */
 function c(name,rel,dates,stamp){return{name,rel,dates:dates||"",stamp:stamp||"confirmed"};}
 function couple(a,b,children,note){return{couple:[a,b],children:children||[],note:note||""};}
@@ -123,7 +123,12 @@ const BRANCHES=[
   couple(c("Frederick Alan Graham","Great-uncle — John Bernard's brother","1916–1968"),
          c("Ruby Mae (Ferguson) Graham","Great-aunt by marriage","1917–1999"),[
     single(c("Thomas Graham","Frederick's son — Ed remembers","Dates unknown","unknown")),
-    single(c("Don Allan Graham","Frederick & Ruby's son","1943–2023")),
+    couple(c("Don Allan Graham","Frederick & Ruby's son","1943–2023"),
+           c("Darlene \u201CDolli\u201D A. (Denham) Graham","Don Allan Graham's wife","1946–2025 — Confirmed, obituary"),[
+      couple(c("Dean Graham","Don Allan & Darlene Graham's son — of Linesville","Confirmed — obituary","living"),
+             c("Cindy Graham","Dean Graham's wife — of Linesville","Confirmed — obituary","living")),
+      single(c("Damian Graham","Don Allan & Darlene Graham's son","Died before 2023 — Confirmed, obituary"))
+    ],"Don and Darlene's five grandchildren and nine great-grandchildren are unnamed in their obituaries."),
     single(c("Beverly (Graham) Zilio","Frederick & Ruby's daughter","Died before 2023")),
     single(c("Elaine Graham","Frederick & Ruby's daughter","","living"),[],"Married name “Jury” in Don's obituary is unconfirmed by family.")
   ],"Ruby's parents and siblings: Ferguson branch, below.")

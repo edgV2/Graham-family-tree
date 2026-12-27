@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Graham Family Tree — Aybrahm and Jaxyn's Roots</title>
-<meta name="description" content="A family history for Jaxyn: the Graham, Nelson, Ferguson, Howard, McCord, Warren, Shelleman, Walters, Hoffman, and Calvert lines, from Crawford County, Pennsylvania, to San Diego, with sources and honest labels for what is known, probable, remembered, and still a mystery. Living relatives are shown by name only.">
+<meta name="description" content="A family history for Jaxyn: the Graham, Nelson, Ferguson, Howard, McCord, Warren, Shelleman, Walters, Hoffman, and Calvert lines, from Crawford County, Pennsylvania, to San Diego, with sources and honest labels for what is known, probable, remembered, and still a mystery. Living relatives are shown by name and relationship only, with a town only where a published obituary gives it.">
 <style>
 :root{
   --paper:#f7f1e3; --paper2:#efe4cd; --ink:#3b2f23; --muted:#7a6a55;
@@ -366,6 +366,13 @@ dialog ul{padding-left:1.2rem}
     married name is unconfirmed by the family — Ed does not recognize it —
     so she is kept here simply as Elaine. Ruby's marriage date and place
     and her obituary are still being hunted.</p>
+    <p>Don's own family is now on the tree, <span class="stamp confirmed">Confirmed</span>
+    from his and his wife's obituaries: Don married Darlene "Dolli" A. Denham
+    in 1965; Darlene died in 2025. Their son Dean Graham and his wife Cindy
+    are of Linesville — the town is shown because Darlene's obituary gives
+    it — and their son Damian Graham died before both of his parents. Don
+    and Darlene's five grandchildren and nine great-grandchildren are
+    unnamed in the obituaries, so they are counted here, not named.</p>
   </article>
 
   <article class="story">
@@ -378,6 +385,18 @@ dialog ul{padding-left:1.2rem}
     Shellemans and Walters, and — one generation further — George L.
     Shelleman and Bertha M. Hoffman, probable-strong as John W.'s parents. Two branches of one tree: one that traveled three thousand miles,
     and one that stayed home.</p>
+    <p>Martha Shelleman Murtoff's family is now filled in,
+    <span class="stamp confirmed">Confirmed</span> from her February 2026
+    obituary: her husband Doug M. Murtoff; her daughter Ruth Brown and
+    husband Dave, of Gardners; her son Mark Murtoff and wife Brenda, of
+    Gardners; and her grandchildren Nathaniel Brown (wife Jodi), Monica
+    Chilcote (husband James), Selena Brown, Mackenzie Harclerode (husband
+    David), and Travis Murtoff — the obituary names them as Martha's
+    grandchildren without saying which of Ruth or Mark is each one's
+    parent, so they are kept that way here. Her sister Norma Beamer and
+    husband Donnie Beamer are of Biglerville; her sister Miriam Jumper
+    died before her. Towns for living relatives are shown only where an
+    obituary gives them.</p>
   </article>
 </section>
 
@@ -485,6 +504,9 @@ dialog ul{padding-left:1.2rem}
       <a href="https://ldsgenealogy.com/PA/1940-Census-Summerhill-in-Crawford-County-PA.htm">ldsgenealogy.com</a></li>
     <li>Don Allan Graham obituary, Royal-Coleman Funeral Home —
       <a href="https://www.royalcolemanfuneralhome.com/obituary/Don-Graham/sympathy-landing">royalcolemanfuneralhome.com</a></li>
+    <li>Darlene "Dolli" A. Graham obituary (July 10, 2025), Royal-Coleman
+      Funeral Home —
+      <a href="https://www.royalcolemanfuneralhome.com/obituaries/darlene-dolli-graham">royalcolemanfuneralhome.com</a></li>
     <li>Pennsylvania birth and death records, PA State Archives —
       <a href="https://www.pa.gov/agencies/phmc/pa-state-archives/research-online/vital-statistics-records">pa.gov</a></li>
     <li>Crawford County Historical Society research archives —
@@ -518,7 +540,8 @@ dialog ul{padding-left:1.2rem}
 
 <footer>
   <p>Built with love for Jaxyn, so he knows where he comes from.<br>
-  Living relatives appear by name only. Corrections and memories from family
+  Living relatives appear by name and relationship only, with a town only
+  where a published obituary gives it. Corrections and memories from family
   are welcome — this tree grows as the family fills in the blanks.</p>
 </footer>
 
@@ -533,7 +556,7 @@ dialog ul{padding-left:1.2rem}
 
 <script>
 "use strict";
-/* Living people: name + relationship only. Deceased ancestors carry the detail. */
+/* Living people: name + relationship only, town only where an obituary gives it. */
 const PEOPLE = {
   aybrahm:{name:"Aybrahm Travis Graham",rel:"Co-root — brother, Seth Edward and Becky's son",living:true,root:true,
     body:"<p>Aybrahm stands at the root of this tree alongside his brother Jaxyn.</p>"},
@@ -682,9 +705,14 @@ const EXTENDED = [
    stamp:"confirmed",rel:"Great-aunt",
    body:"<p>Mike's sister, born Marcia Elaine Graham in Chula Vista. She worked as an aerospace electrician and spent her last years in Leonardville, Kansas, the same small town as her brother. Ed confirmed her children are Brenda, Jaymie, and Charles (living, name only here).</p>",
    sources:[["Obituary, Irvin-Parkview","https://www.irvinparkview.com/obituaries/marcia-maxwell"]]},
+  {name:"Don Allan Graham & Darlene \u201CDolli\u201D A. (Denham) Graham",dates:"Don 1943–2023; Darlene July 29, 1946 — July 10, 2025",
+   stamp:"confirmed",rel:"Frederick & Ruby's son and his wife",
+   body:"<p>Confirmed from their Royal-Coleman obituaries: Don, son of Frederick and Ruby (Ferguson) Graham, married Darlene Denham on September 11, 1965, at Penn Line Church of Christ. Their son Dean Graham and his wife Cindy are of Linesville (town as Darlene's obituary gives it); their son Damian Graham died before both parents. Five grandchildren and nine great-grandchildren are unnamed in the obituaries. Darlene, formerly of Linesville, was buried in Penn Line Cemetery.</p>",
+   sources:[["Don Allan Graham obituary, Royal-Coleman","https://www.royalcolemanfuneralhome.com/obituary/Don-Graham/sympathy-landing"],
+            ["Darlene \u201CDolli\u201D A. Graham obituary, Royal-Coleman","https://www.royalcolemanfuneralhome.com/obituaries/darlene-dolli-graham"]]},
   {name:"Martha Faye Murtoff",dates:"April 2, 1944, Carlisle, Pennsylvania — February 28, 2026, Carlisle",
    stamp:"confirmed",rel:"Great-aunt",
-   body:"<p>Miriam's sister, confirmed: born Martha Faye Shelleman in Carlisle, daughter of John and Romayne (Walters) Shelleman, sister of Miriam and Norma, and a 1962 Carlisle High School graduate. Her 1964 wedding notice names Miriam as her bridesmaid, and her obituary is the record that tells us Miriam had passed before her. Ed confirmed her children are Mark Murtoff and Ruth Murtoff Brown (living, name only here). Scott Warren, Lloyd's son, is also Miriam's son (Confirmed — Ed-confirmed).</p>",
+   body:"<p>Miriam's sister, confirmed: born Martha Faye Shelleman in Carlisle, daughter of John and Romayne (Walters) Shelleman, sister of Miriam and Norma, and a 1962 Carlisle High School graduate. Her 1964 wedding notice names Miriam as her bridesmaid, and her obituary is the record that tells us Miriam had passed before her. Confirmed from that obituary: her husband Doug M. Murtoff; daughter Ruth Brown and husband Dave, of Gardners; son Mark Murtoff and wife Brenda, of Gardners; grandchildren Nathaniel Brown (wife Jodi), Monica Chilcote (husband James), Selena Brown, Mackenzie Harclerode (husband David), and Travis Murtoff (which of Ruth or Mark is each grandchild's parent is not stated); and sister Norma Beamer and husband Donnie Beamer, of Biglerville. Scott Warren, Lloyd's son, is also Miriam's son (Confirmed — Ed-confirmed).</p>",
    sources:[["Obituary, Dugan Funeral Homes","https://www.duganfh.com/obituaries/martha-murtoff"]]}
 ];
 
@@ -715,10 +743,24 @@ const LIVING = [
   ["Tim Graham","Tim \u201CShannon\u201D & Mari Knorr Graham's child (Confirmed — Ed-confirmed)"],
   ["Tiffany Goran","Tim \u201CShannon\u201D Graham & Jill Gentry's daughter (Confirmed — Ed-confirmed)"],
   ["Jill Gentry","Tiffany Goran's mother — Gentry is her new married name (Confirmed — Ed-confirmed)"],
-  ["Norma Beamer","Great-aunt — Martha and Miriam's sister"],
+  ["Dean Graham","Don Allan & Darlene Graham's son — of Linesville (Confirmed — obituary)"],
+  ["Cindy Graham","Dean Graham's wife — of Linesville (Confirmed — obituary)"],
+  ["Doug M. Murtoff","Martha Shelleman Murtoff's husband (Confirmed — obituary)"],
+  ["Ruth Murtoff Brown","Martha & Doug Murtoff's daughter — of Gardners (Confirmed — obituary)"],
+  ["Dave Brown","Ruth Brown's husband — of Gardners (Confirmed — obituary)"],
+  ["Mark Murtoff","Martha & Doug Murtoff's son — of Gardners (Confirmed — obituary)"],
+  ["Brenda Murtoff","Mark Murtoff's wife — of Gardners (Confirmed — obituary)"],
+  ["Nathaniel Brown","Martha Murtoff's grandchild (Confirmed — obituary)"],
+  ["Jodi Brown","Nathaniel Brown's wife (Confirmed — obituary)"],
+  ["Monica Chilcote","Martha Murtoff's grandchild (Confirmed — obituary)"],
+  ["James Chilcote","Monica Chilcote's husband (Confirmed — obituary)"],
+  ["Selena Brown","Martha Murtoff's grandchild (Confirmed — obituary)"],
+  ["Mackenzie Harclerode","Martha Murtoff's grandchild (Confirmed — obituary)"],
+  ["David Harclerode","Mackenzie Harclerode's husband (Confirmed — obituary)"],
+  ["Travis Murtoff","Martha Murtoff's grandchild (Confirmed — obituary)"],
+  ["Norma Beamer","Great-aunt — Martha and Miriam's sister, of Biglerville (Confirmed — obituary)"],
+  ["Donnie Beamer","Norma Beamer's husband — of Biglerville (Confirmed — obituary)"],
   ["Wes Lehman","Norma Shelleman Beamer's son (Confirmed — Ed-confirmed)"],
-  ["Mark Murtoff","Martha Shelleman Murtoff's son (Confirmed — Ed-confirmed)"],
-  ["Ruth Murtoff Brown","Martha Shelleman Murtoff's daughter (Confirmed — Ed-confirmed)"],
   ["Joshua J. Traxler","Becky's maternal half-brother — same mother Miriam; father not Lloyd Warren (Confirmed — Ed-confirmed)"],
   ["Monica Hand","Daymn and Lily Traxler's mother (Confirmed — Ed-confirmed)"],
   ["Daymn Traxler","Joshua J. Traxler's child (Confirmed — Ed-confirmed)"],
