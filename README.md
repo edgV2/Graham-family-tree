@@ -36,7 +36,8 @@ Everything lives in the `<script>` at the bottom of `index.html`:
   only as Ed's mother.
 - James Richard Graham's children: Ed lifted the stop Dec 26, 2026 and
   confirmed son Hans Corey Graham (daughter Amanda Graham) and daughters
-  Carrie Lynn, Sheri Lynn, and Gay Lynn Graham — living, name only. His
+  Carrie Lynn, Sheri Lynn, and Gay Lynn Graham, plus Hans's wife Brenda
+  Graham (different person from Marcia's daughter Brenda) — living, name only. His
   Union-Tribune obituary (Dec 31, 2006, via Legacy pid 20504440) names no
   children in the accessible text.
 - Every factual claim keeps its confidence stamp; when research upgrades a

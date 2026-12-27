@@ -59,7 +59,7 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
 <div id="viewport"><div id="canvas"></div></div>
 <script>
 "use strict";
-/* Entire family — 68 people in the tree space. Living: name/relationship only.
+/* Entire family — 69 people in the tree space. Living: name/relationship only.
    c(name, rel, dates, stamp) stamp: confirmed|probable|unknown|living|root */
 function c(name,rel,dates,stamp){return{name,rel,dates:dates||"",stamp:stamp||"confirmed"};}
 function couple(a,b,children,note){return{couple:[a,b],children:children||[],note:note||""};}
@@ -72,7 +72,8 @@ const BRANCHES=[
   couple(c("John Bernard Graham","Grandfather","Prob. 1918–1998","probable"),
          c("Dorothy Bertha (Nelson) Graham","Grandmother","1918–1987"),[
     single(c("James Richard Graham","Uncle — “The Llama Man”","Prob. 1938–2006","probable"),[
-      single(c("Hans Corey Graham","James Richard's son","Ed-confirmed","living"),[
+      couple(c("Hans Corey Graham","James Richard's son","Ed-confirmed","living"),
+             c("Brenda Graham","Hans's wife — not Marcia's daughter Brenda","Ed-confirmed","living"),[
         single(c("Amanda Graham","Hans's daughter","Ed-confirmed","living"))
       ]),
       single(c("Carrie Lynn Graham","James Richard's daughter","Ed-confirmed","living")),
