@@ -150,3 +150,28 @@ Updated December 26, 2026 (late): Wes Lehman, son of Norma Shelleman (Norma Beam
 Updated December 26, 2026 (late): Mark Murtoff and Ruth Murtoff Brown, children of Martha Shelleman Murtoff, added living name/relationship only, Confirmed (Ed-confirmed). Scott Warren linked as Miriam Shelleman's son as well as Lloyd H. Warren's (already in tree, no duplicate), Confirmed (Ed-confirmed).
 
 - Dec 26, 2026: Norman Kahmer added as Ann McCord's son, Margaret Anne Kiehl's brother (Confirmed — Ed-confirmed); father not assumed to be Henry H. McCord; name/relationship only.
+
+Updated December 27, 2026: Henry/Ann McCord research pass.
+- Confirmed (Margaret Anne Kiehl's Legacy obituary): her parents were
+  Henry H. McCord and Ann McCord, both predeceased her; Margaret was born
+  in Annapolis in 1949 and grew up in San Diego/Chula Vista.
+- Probable-strong: Henry H. McCord born Nov 20, 1918, Kentucky, died
+  Nov 1, 1977, San Diego County, last residence ZIP 92123 San Diego
+  (Ancestry California death snippet + SSDI mirror; no SSN published).
+  Age 31 at Margaret's birth; Kearny Mesa geography fits. Not proven:
+  no direct link yet to Ann, Margaret, Navy service, or real estate.
+- Probable candidate: Ann = Anne K. McCord, born Mar 26, 1923, listed by
+  Dignity at El Camino Memorial, Sorrento Valley, San Diego; death date
+  unknown, before 2017. Aggregator ties to 92123/Chula Vista/Spring
+  Valley are leads only. K is not assumed to be Kahmer.
+- Ed remembers: Henry was Navy, then real estate; family moved through
+  Annapolis, Guam, San Diego, and Norfolk, Virginia; Ann was a California
+  women's state champion bowler; Ann's son was Norman Kahmer, father
+  unknown.
+- Still unknown: Ann's maiden name, their marriage, Henry's Navy rating/
+  stations and real-estate firm, Ann's bowling year/event, burials, and
+  Norman's details. Ruled out: the Georgia Henry H. McCord and Annie
+  Holland.
+- index.html Henry/Ann cards and tree.html updated with probable stamps;
+  family.html/seth.html McCord branch dates/labels marked probable.
+  Living people remain name/relationship only.
