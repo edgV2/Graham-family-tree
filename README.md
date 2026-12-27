@@ -114,3 +114,10 @@ relatives name/relationship only; dashed cards are probable/unknown.
 Linked as "Entire family tree" from index.html and tree.html nav, and
 from the top of the Graham Family Tree space. Note: family.html carries
 its own branch data copy to update alongside index.html and tree.html.
+
+Updated December 26, 2026 (late): James Richard Graham's children Hans Corey, Carrie Lynn, Sheri Lynn, and Gay Lynn Graham, plus Amanda Graham (Hans's daughter) and Brenda Graham (Hans's wife), stamped Confirmed (Ed-confirmed). Living name-only.
+
+Updated December 26, 2026 (late): removed the "Direct lineage tree" and
+"Full family history" links from family.html at Ed's request, so people
+sent the entire-family page are not linked through to tree.html or
+index.html. Fit and Print / Save PDF controls remain.

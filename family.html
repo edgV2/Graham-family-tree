@@ -52,8 +52,6 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
   <span class="controls">
     <button id="fit" type="button">Fit whole tree</button>
     <button id="print" type="button">Print / Save PDF</button>
-    <a href="tree.html">Direct lineage tree</a>
-    <a href="index.html">Full family history</a>
   </span>
 </header>
 <div id="viewport"><div id="canvas"></div></div>
@@ -72,13 +70,13 @@ const BRANCHES=[
   couple(c("John Bernard Graham","Grandfather","Prob. 1918–1998","probable"),
          c("Dorothy Bertha (Nelson) Graham","Grandmother","1918–1987"),[
     single(c("James Richard Graham","Uncle — “The Llama Man”","Prob. 1938–2006","probable"),[
-      couple(c("Hans Corey Graham","James Richard's son","Ed-confirmed","living"),
-             c("Brenda Graham","Hans's wife — not Marcia's daughter Brenda","Ed-confirmed","living"),[
-        single(c("Amanda Graham","Hans's daughter","Ed-confirmed","living"))
+      couple(c("Hans Corey Graham","James Richard's son","Confirmed — Ed-confirmed","living"),
+             c("Brenda Graham","Hans's wife — not Marcia's daughter Brenda","Confirmed — Ed-confirmed","living"),[
+        single(c("Amanda Graham","Hans's daughter","Confirmed — Ed-confirmed","living"))
       ]),
-      single(c("Carrie Lynn Graham","James Richard's daughter","Ed-confirmed","living")),
-      single(c("Sheri Lynn Graham","James Richard's daughter","Ed-confirmed","living")),
-      single(c("Gay Lynn Graham","James Richard's daughter","Ed-confirmed","living"))
+      single(c("Carrie Lynn Graham","James Richard's daughter","Confirmed — Ed-confirmed","living")),
+      single(c("Sheri Lynn Graham","James Richard's daughter","Confirmed — Ed-confirmed","living")),
+      single(c("Gay Lynn Graham","James Richard's daughter","Confirmed — Ed-confirmed","living"))
     ]),
     couple(c("John Michael “Mike” Graham","Father","1944–2018"),
            c("Margaret Anne Kiehl","Mother — see McCord branch","1949–2017"),[
