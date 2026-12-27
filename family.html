@@ -47,7 +47,7 @@ ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;wid
 <body>
 <header>
   <h1>The Graham Family — Entire Family Tree</h1>
-  <span class="legend">All known branches · Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom · Click a person for their documents · Click a person for their documents</span>
+  <span class="legend">All known branches · Dashed = probable or unknown · Living relatives by name only · Drag to pan, pinch or scroll to zoom · Click a name marked ▸ Documents to go straight to that person’s documents</span>
   <span class="spacer"></span>
   <span class="controls">
     <button id="fit" type="button">Fit whole tree</button>
@@ -373,6 +373,9 @@ fit();
 <style>
 .card{cursor:pointer}.card:hover{border-color:var(--accent)}
 .doc-badge{margin-top:.3rem;font-size:.72rem;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+a.doc-badge{display:block;text-decoration:none}
+.doc-name-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.doc-name-link:hover{color:var(--accent)}
 #docpanel{border:1.5px solid var(--line);border-radius:.8rem;background:var(--card);color:var(--ink);max-width:36rem;width:calc(100% - 2rem);padding:1.2rem 1.3rem;font-family:Georgia,serif}
 #docpanel::backdrop{background:rgba(59,47,35,.45)}#docpanel h3{margin:.1rem 0}
 #docpanel .close{float:right;background:none;border:1px solid var(--line);border-radius:50%;width:2rem;height:2rem;cursor:pointer}
@@ -387,6 +390,9 @@ var DOCS={"John Bernard Graham": [{"title": "1950 U.S. Census \u2014 John Bernar
 function norm(s){return (s||"").toLowerCase().replace(/[\u201c\u201d"]/g,"").replace(/\([^)]*\)/g,"").replace(/[^a-z0-9]+/g," ").trim();}
 var BYNORM={};Object.keys(DOCS).forEach(function(k){BYNORM[norm(k)]=DOCS[k];});
 function docsFor(name){return BYNORM[norm(name)]||null;}
+var PERSON_ANCHORS={"John Bernard Graham": "person-john-bernard-graham", "Dorothy Bertha (Nelson) Graham": "person-dorothy-bertha-nelson-graham", "Dorothy Bertha Nelson": "person-dorothy-bertha-nelson-graham", "James Richard Graham": "person-james-richard-graham", "John Michael \u201cMike\u201d Graham": "person-john-michael-mike-graham", "Marcia Elaine (Graham) Maxwell": "person-marcia-elaine-graham-maxwell", "Frederick Alan Graham": "person-frederick-alan-graham", "Ruby Mae (Ferguson) Graham": "person-ruby-mae-ferguson-graham", "Beverly (Graham) Zilio": "person-beverly-graham-zilio", "Don Allan Graham": "person-don-allan-graham", "Elaine Graham Jury": "person-elaine-graham-jury", "Darlene \u201cDolli\u201d A. (Denham) Graham": "person-darlene-dolli-a-denham-graham", "John Calvin Graham": "person-john-calvin-graham", "Ceccelia Jane (Newberry) Graham": "person-ceccelia-jane-newberry-graham", "Ceccelia Jane Newberry": "person-ceccelia-jane-newberry-graham", "Celia J. (Newbury) Graham": "person-ceccelia-jane-newberry-graham", "Frederick Waldo Graham": "person-frederick-waldo-graham", "Margaret Anne Kiehl": "person-margaret-anne-kiehl", "Henry H. McCord": "person-henry-h-mccord", "Ann McCord": "person-ann-mccord", "William Shelleman": "person-william-shelleman", "Emma Caroline (Mickley) Shelleman": "person-emma-caroline-mickley-shelleman", "Emma Caroline Mickley": "person-emma-caroline-mickley-shelleman", "Lloyd H. Warren": "person-lloyd-h-warren", "Martha F. (Shelleman) Murtoff": "person-martha-f-shelleman-murtoff", "Miriam Shelleman": "person-miriam-shelleman", "Norma (Shelleman) Beamer": "person-norma-shelleman-beamer"};
+var PERSON_BY_NORM={};Object.keys(PERSON_ANCHORS).forEach(function(k){PERSON_BY_NORM[norm(k)]=PERSON_ANCHORS[k];});
+function personAnchorFor(name){return PERSON_BY_NORM[norm(name)]||null;}
 var dlg=document.getElementById("docpanel");
 dlg.querySelector(".close").addEventListener("click",function(){dlg.close();});
 dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
@@ -410,15 +416,48 @@ function openPanel(card){
   if(typeof dlg.showModal==="function")dlg.showModal();else dlg.setAttribute("open","");
 }
 document.querySelectorAll(".card,.sibling").forEach(function(card){
-  var n=card.querySelector(".name");if(n&&docsFor(n.textContent.trim())){
-    var b=document.createElement("div");b.className="doc-badge";b.textContent="\u25b8 Documents";card.appendChild(b);}
+  var n=card.querySelector(".name");if(!n)return;
+  var name=n.textContent.trim(),docs=docsFor(name);
+  if(docs&&docs.length){
+    var href="documents.html#"+(personAnchorFor(name)||docs[0].anchor);
+    card.dataset.documentsHref=href;
+    card.setAttribute("title","Go to documents for "+name);
+    card.tabIndex=0;
+    if(!n.querySelector("a.doc-name-link")){
+      var link=document.createElement("a");
+      link.className="doc-name-link";link.href=href;
+      link.title="Go to documents for "+name;
+      while(n.firstChild)link.appendChild(n.firstChild);
+      n.appendChild(link);
+    }
+    var b=document.createElement("a");b.className="doc-badge";b.href=href;
+    b.title="Go to documents for "+name;
+    b.textContent="\u25b8 Documents";card.appendChild(b);
+  }
 });
 var down=null;
 document.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY};},true);
 document.addEventListener("click",function(e){
-  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;
+  if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>6){
+    if(e.target.closest&&e.target.closest("a.doc-name-link,a.doc-badge"))e.preventDefault();
+    return;
+  }
   var card=e.target.closest?e.target.closest(".card,.sibling"):null;
-  if(card)openPanel(card);
+  if(!card)return;
+  var nameEl=card.querySelector(".name");
+  var name=nameEl?nameEl.textContent.trim():"";
+  var docs=name?docsFor(name):null;
+  if(docs&&docs.length){
+    e.preventDefault();
+    window.location.href=card.dataset.documentsHref||("documents.html#"+(personAnchorFor(name)||docs[0].anchor));
+    return;
+  }
+  openPanel(card);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  var card=e.target.closest?e.target.closest(".card,.sibling"):null;
+  if(card&&card.dataset.documentsHref){e.preventDefault();window.location.href=card.dataset.documentsHref;}
 });
 })();
 </script>

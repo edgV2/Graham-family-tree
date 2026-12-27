@@ -283,10 +283,11 @@ Updated December 27, 2026: added `documents.html` — documents and photos
 grouped by person (1950 census sheets for John Bernard Graham and Frederick
 Alan Graham households, William Shelleman pension card, solo photos of John
 Michael "Mike" Graham, plus linked external sources), each with date and
-confidence stamp. Clicking a person on tree.html, family.html, seth.html,
-or rebecca.html opens a panel listing that person's documents with
-thumbnails linking to documents.html anchors; cards with documents show a
-"Documents" badge. Images are embedded (optimized) in the HTML because the
+confidence stamp. On each individual family tree (tree.html, family.html,
+seth.html, and rebecca.html), clicking the name/card of a person marked
+"Documents" goes straight to that person's section on documents.html
+(documents.html#person-...); people without documents keep the
+"no documents linked yet" panel. Images are embedded (optimized) in the HTML because the
 snapshot push is UTF-8 only; optimized copies also kept locally in
 assets/docs/. Group photos with unidentified/living people and photos of
 minors are held back from the public page pending Ed's identifications.
