@@ -90,3 +90,13 @@ index.html and tree.html; living name/relationship only, no birthdates.
 
 Updated December 26, 2026 (night): removed one extended-family person from
 the tree entirely per Ed's direction; do not re-add.
+
+Updated December 26, 2026 (night): Ruby Mae Ferguson Graham Find a Grave
+memorial 22503610 (Ed-supplied) family members folded in — parents Carl
+Ferguson (1889–1944) and Marjorie Alvira (Howard) Ferguson (1892–1980),
+spouse Frederick Alan Graham (1916–1968, WWII S 2/C U.S. Navy, Penn Line
+Cemetery Linesville Lot N-25; linked memorial 22503611 duplicates 17951134),
+siblings Ruth E. Ferguson Thompson (1914–1989), Pauline Ferguson Dearborn
+(1927–2015), Hazel R. Ferguson Gosney (1930–2014). Census siblings
+Charles/C. Alton and Carlene J. not linked there — kept, discrepancy flagged.
+No children linked on memorial. Aybrahm co-root and prior removal preserved.
