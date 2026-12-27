@@ -68,3 +68,11 @@ Jo Starner and Destini Maree Starner (father Tim Starner; Becky and Tim
 divorced 2000) added living name/relationship only, no birthdates. Tree space
 at 64 people / 167 facts. Republished to
 https://edgv2.github.io/Graham-family-tree/ .
+
+Updated December 26, 2026 (night): Ed confirmed from the 1950 census sheet
+(Conneaut Township, sheet 19) that Frederick Graham of Linesville is John
+Bernard's brother — no longer a probable candidate; household Frederick 33
+painter at Viscos Co, Ruby 33, Beverly 9, Don 6, Elaine 1, all
+Pennsylvania-born. Elaine's married name "Jury" (Don's obituary only)
+flagged unconfirmed by family. Tree space at 64 people / 170 facts.
+Republished to https://edgv2.github.io/Graham-family-tree/ .
