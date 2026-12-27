@@ -292,3 +292,4 @@ snapshot push is UTF-8 only; optimized copies also kept locally in
 assets/docs/. Group photos with unidentified/living people and photos of
 minors are held back from the public page pending Ed's identifications.
 Living name-only; no SSN/contact details.
+Updated December 27, 2026: John Shelleman correction — Ed confirms memorial brick (3 Bn, 313th Inf, 79th Div) is Rebecca's grandfather and remembers he worked at and retired from Masland's carpet factory, Carlisle (C. H. Masland & Sons; no employee/obituary record found yet). Ed does not believe he is the same as John W. Shelleman in records; identity unresolved. Gettysburg College/professor attribution removed (newspaper paragraph was a different bride's father).
