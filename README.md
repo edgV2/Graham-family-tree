@@ -294,3 +294,5 @@ minors are held back from the public page pending Ed's identifications.
 Living name-only; no SSN/contact details.
 Updated December 27, 2026: John Shelleman correction — Ed confirms memorial brick (3 Bn, 313th Inf, 79th Div) is Rebecca's grandfather and remembers he worked at and retired from Masland's carpet factory, Carlisle (C. H. Masland & Sons; no employee/obituary record found yet). Ed does not believe he is the same as John W. Shelleman in records; identity unresolved. Gettysburg College/professor attribution removed (newspaper paragraph was a different bride's father).
 John Shelleman also in CCC service (Ed remembers Dec. 27, 2026); Pine Grove Furnace Camp S-51/Company 329 (1933–1942, later Camp Michaux) in Michaux State Forest per Ed, enrollee record not found.
+
+- Galen Niedenfuher (Dec. 27, 2026): Galen Niedenfuher — Ann McCord's step-father; Ed knows him as his great-grandfather and says he was basically Margaret's father from birth; Army and Air Force (Ed remembers, Dec. 27, 2026; spelling/vitals unproven, variants Niedenfuer/Niedenfuehr searched, no record found yet). Ed confirmed he meant Ann's step-father.
