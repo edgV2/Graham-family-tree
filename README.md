@@ -235,3 +235,25 @@ Jumper predeceased Martha, as already recorded. Elaine's married name
 added. index.html, family.html, seth.html (Graham side), and
 rebecca.html (Murtoff/Beamer side) updated; tree.html (direct lineage
 only) unchanged. Tree space at 125 people / 203 facts.
+
+Updated December 27, 2026: Rebecca-side deep research (Warren/Calvert and
+Shelleman). Ruth Virginia Calvert probable-strong 14 Jan. 1924 West Fairview –
+9 Apr. 2000 Boiling Springs, parents Probable William Wilson Calvert
+(1882–1944) + Florence Mason (dates unknown). William Probable son of
+George R. Calvert (prob. 1858 Harrisburg–1917) + Sarah E. Bear/Bair
+(prob. 1856 Plainfield–1940 Harrisburg); their probable children Herbert,
+William, Silas, Homer, Hugh, Elmer. George R. Probable son of George
+Phillips Calvert (June 1834–9 Feb. 1865; Civil War Co. D, PA 20th Cavalry,
+probable) + Louisa P. Derstine (b. about 1838, m. 1855 Harrisburg), also
+probable son William D. (b. 1859). Harold L. Warren dates/parents unknown,
+candidates unproven, no Lord Baltimore link. John W. Shelleman
+probable-strong son of George L. Shelleman + Bertha M. Hoffman (1940 Tyrone,
+Adams County census group); siblings Bertha Byers (confirmed daughter),
+Edgar (1925–2004), George F./"Ben" (unresolved), Goldie R. (b. about 1931),
+Grace Turner (unproven). George L.'s parents are a Probable lead only —
+George William Shelleman (b. about 1863 PA, d. about 1932) + Emma Caroline
+Mickley (1866–1951, Adams County) — dashed/questioned, not confirmed;
+Maryland birth for George L. NOT confirmed. Bertha Hoffman and Romayne
+Walters parents unknown (Ed spells Romayne; records may show Romaine).
+12 new deceased probable people on index/family/rebecca, all dashed; living
+name-only; Joshua J. Traxler preserved as Rebecca's maternal half-brother.
