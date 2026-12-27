@@ -148,3 +148,5 @@ Updated December 26, 2026 (late): Marlo Knorr added as mother of Emily and Randi
 Updated December 26, 2026 (late): Tiffany Goran, daughter of Tim "Shannon" Graham and Jill Gentry (Gentry her new married name), added — living name/relationship only, Confirmed (Ed-confirmed).
 Updated December 26, 2026 (late): Wes Lehman, son of Norma Shelleman (Norma Beamer), added — living name/relationship only, Confirmed (Ed-confirmed).
 Updated December 26, 2026 (late): Mark Murtoff and Ruth Murtoff Brown, children of Martha Shelleman Murtoff, added living name/relationship only, Confirmed (Ed-confirmed). Scott Warren linked as Miriam Shelleman's son as well as Lloyd H. Warren's (already in tree, no duplicate), Confirmed (Ed-confirmed).
+
+- Dec 26, 2026: Norman Kahmer added as Ann McCord's son, Margaret Anne Kiehl's brother (Confirmed — Ed-confirmed); father not assumed to be Henry H. McCord; name/relationship only.
