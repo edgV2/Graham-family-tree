@@ -180,3 +180,31 @@ Updated December 27, 2026: Henry H. McCord confirmed (Ed-confirmed) — Nov 20, 
 
 ## Update Dec 27, 2026 — John Calvin Graham / Newberry
 Ed found FamilySearch GST5-LTT. Added William J. Graham + Lavina Jane Kelty, John Calvin Graham (1857–1951) + Ceccelia Jane Newberry (1858–1940, J.J. Newberry's aunt), John Calvin's siblings, and Frederick Waldo's siblings; Frederick Waldo updated 1886–1967. Probable-strong compiled tree (15 sources, 12 behind sign-in); marriage corroborated by 1888 History of Mercer County.
+
+Updated December 27, 2026: Mercer/Ireland ancestors added — William Graham
++ Mary Ewart (Ireland c.1792; Mary remarried John Patterson, Mercer c.1796;
+Patterson children Jane m. Andrew Todd, William P., Robert, Mary A.), James
+Graham (Ireland, d. 1828 Mercer) + Jane Patterson (dau. Hugh Patterson,
+remarried Samuel Cleland), William J. Graham (b. 11 July 1827 Mercer, farmed
+Butler 1862–73 then Mercer, school director, First UP Mercer; d. 1897
+Probable unverified) + Lavina J. Kelty (dau. David Kelty & Catherine Fisher;
+d. 1924 Probable unverified), children John C., Emma K. m. James Hughes,
+Mary J., Clara N., Lewis K., Violet N. Josiah Newbury (b. 6 Nov. 1821
+Northumberland, son of James Newbury & Sarah Paul) m. 1844 Jane Todd
+(b. 17 May 1824 Mercer, dau. Andrew Todd & Jane Patterson Todd); children
+Andrew, Mary A. Cooper, James, John, Celia J., Montrose (machinist, Sharon).
+John Calvin + Celia half-second cousins through Mary Ewart; Frederick Waldo
+descends from Mary Ewart both sides; J.J. Newberry = Frederick Waldo's first
+cousin (also half-third cousin via Mary Ewart), Seth Edward's first cousin
+3x removed. Major John Graham m. Clara Shuler — children Major John Jr.
+1920–2014, Raymond Eugene, Janice Baker, David, Rebecca R. Schloop
+1930–2009 (probable-strong identity); living grandchildren name-only.
+Andrew Newbury Graham 11 Feb. 1896–9 Sept. 1977 Youngstown, m. Mary Etta
+Shelatree 1922 Butler, children Howard Lamont and Muriel Larue (name-only),
+buried Slippery Rock. Montrose Ray probable 26 May 1883–16 Aug. 1908
+Findley. Victor Dewey probable candidate Victor D. Graham, Pacific
+Grove/Carmel dime store, d. Dec. 1972 — not merged certainty. Frederick
+Waldo spouse/death/burial still Unknown; Porterville Fred A. Graham
+d. Dec. 1967 conflicting-initial candidate, not merged; next record 1900
+Findley census. index.html, family.html, seth.html updated (family/seth/
+rebecca standalone, no cross-links; living name-only).
