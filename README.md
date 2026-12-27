@@ -139,3 +139,6 @@ Joshua J. Traxler added Dec 26, 2026: Rebecca's maternal half-brother
 assumed), children Daymn Traxler and Lily Traxler, their mother Monica
 Hand — all living name-only, Confirmed (Ed-confirmed). Spelling Daymn as
 Ed wrote.
+
+Updated December 26, 2026 (late): Jim Graham's children Jimmy Graham, John Graham, and Patience Graham added — living name/relationship only, Confirmed (Ed-confirmed). Mother not stated.
+Updated December 26, 2026 (late): Johnny Graham's children Emily Graham, Randi Graham, Amber Graham, and Ashley Graham added — living name/relationship only, Confirmed (Ed-confirmed). Mother not stated.
