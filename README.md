@@ -385,3 +385,19 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
 - Bonnie Arndt confirmed living Dec. 27, 2026 (Ed): Becky's aunt,
   Lloyd's sister; name-only on public pages. Woman/boys in Harry Wise
   photo unidentified — Ed has no idea, not pursued.
+
+- Updated December 28–29, 2026: William Shelleman framed portrait supplied
+  by Ed Dec. 28 (1832–1902 on the paper, Ed-supplied, memorial unverified
+  online) added to documents/tree pages; James Richard Graham photo hunt
+  Dec. 28 found no verified photo (same-name portraits ruled out, Ed has
+  none, KatandJim outreach declined — do not re-offer). Dec. 29 Shelleman
+  census hunt: no 1900 William + Emma household in free sources; Emma
+  Caroline Mickley's probable-strong 1951 obituary (seven surviving
+  children, fathers unassigned; Ernest/Guy lead years postdate William)
+  and Frances (Shellman) Champion as William's probable daughter by an
+  earlier wife folded into tree/documents (9 deceased people, mother
+  blank where unproven). Dec. 29, 2026: San Diego County closed Ed's
+  public-records request for John Michael "Mike" Graham's county
+  employment records with no responsive records (retention schedule) —
+  Confirmed negative search, noted in the Mike story on index.html.
+  Living name-only throughout.
