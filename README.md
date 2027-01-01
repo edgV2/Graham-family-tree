@@ -410,3 +410,10 @@ Nelson, Probable, and Lucy, maiden name Bub unconfirmed, parents of Dorothy
 Bertha (Nelson) Graham). Frederick Alan Graham's branch included. Living
 relatives name-only. Linked from index.html, tree.html, and family.html nav.
 Direct link: https://edgv2.github.io/Graham-family-tree/graham-nelson.html
+
+Updated January 1, 2027: Lesley Kinnard added as mother of Ashley Graham
+(Johnny Graham's daughter), Ed-confirmed Jan. 1, 2027. Living
+name/relationship only. Free-web search that day found no primary record
+proving identity against same-name Ashley Grahams / Lesley Kinnards, so no
+dates, places, or other details added. Amber Graham's mother remains
+unstated; Marlo Knorr remains mother of Emily and Randi only.
