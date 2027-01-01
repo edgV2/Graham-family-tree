@@ -417,3 +417,11 @@ name/relationship only. Free-web search that day found no primary record
 proving identity against same-name Ashley Grahams / Lesley Kinnards, so no
 dates, places, or other details added. Amber Graham's mother remains
 unstated; Marlo Knorr remains mother of Emily and Randi only.
+
+Lesley Kinnard branch search Jan. 1, 2027: variants Kinnard/Kinard/
+Kennard/Leslie searched with Graham, Johnny, and Ashley, plus obituary
+and FamilySearch checks. No free primary record links a same-name Lesley
+to Johnny or Ashley, so no parents or ancestors added and no same-name
+candidate merged. Settling records: Ashley's birth record naming her
+mother's full/maiden name, a Johnny–Lesley marriage record, or Ed/Johnny
+memory of Lesley's parents, hometown, or approximate age.
