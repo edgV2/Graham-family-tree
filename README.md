@@ -401,3 +401,12 @@ Updated December 27, 2026: Lloyd/Harold Warren military research. Lloyd H. Warre
   employment records with no responsive records (retention schedule) —
   Confirmed negative search, noted in the Mike story on index.html.
   Living name-only throughout.
+
+Updated January 1, 2027: added `graham-nelson.html` — a focused tree of just
+the Graham line (William Graham & Mary Ewart, Ireland c.1792, through James,
+William J., John Calvin, Frederick Waldo, John Bernard, and Mike to Seth Edward
+Graham, with Aybrahm and Jaxyn as co-roots) and the Nelson line (Clarence
+Nelson, Probable, and Lucy, maiden name Bub unconfirmed, parents of Dorothy
+Bertha (Nelson) Graham). Frederick Alan Graham's branch included. Living
+relatives name-only. Linked from index.html, tree.html, and family.html nav.
+Direct link: https://edgv2.github.io/Graham-family-tree/graham-nelson.html

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graham &amp; Nelson — Focused Family Tree</title>
+<meta name="description" content="A focused Graham and Nelson family tree. Living relatives shown by name only.">
+<style>
+:root{--paper:#f7f1e3;--ink:#3b2f23;--muted:#7a6a55;--accent:#8a5a2b;--accent2:#5d7247;--card:#fffdf7;--line:#c9b48c}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Iowan Old Style','Times New Roman',serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.6rem 1rem;border-bottom:3px double var(--line);background:rgba(247,241,227,.97);z-index:5}
+header h1{font-size:1.25rem;margin:0;font-weight:600}
+header .spacer{flex:1}
+header a,header button{font:inherit;font-size:.9rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.35rem .8rem;text-decoration:none;cursor:pointer}
+header a:hover,header button:hover{border-color:var(--accent)}
+.legend{font-size:.78rem;color:var(--muted)}
+#viewport{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 0%,#fff8e8 0%,var(--paper) 70%)}
+#viewport:active{cursor:grabbing}
+#canvas{position:absolute;left:0;top:0;transform-origin:0 0;padding:1.5rem;display:flex;gap:3rem;align-items:flex-start;min-width:min-content}
+.branch>h2{font-size:1.05rem;margin:0 0 .8rem;color:var(--accent);border-bottom:2px solid var(--line);padding-bottom:.3rem;white-space:nowrap}
+ul.tree,ul.tree ul{list-style:none;margin:0;padding-left:1.6rem;position:relative}
+ul.tree{padding-left:0}
+ul.tree ul::before{content:"";position:absolute;left:.55rem;top:0;bottom:.9rem;border-left:2px solid var(--line)}
+ul.tree li{position:relative;padding:.28rem 0 .28rem .4rem}
+ul.tree ul>li::before{content:"";position:absolute;left:-1.05rem;top:1.15rem;width:1.05rem;border-top:2px solid var(--line)}
+.card{display:inline-block;background:var(--card);border:1.5px solid var(--line);border-radius:.6rem;padding:.45rem .7rem;min-width:11rem;max-width:15rem;box-shadow:0 1px 3px rgba(90,65,30,.12);vertical-align:top}
+.card .name{font-weight:700;line-height:1.25}
+.card .rel{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card .dates{font-size:.8rem;color:#5c4b34}
+.card.probable,.card.unknown{border-style:dashed}
+.card.living{background:#f3f6ea;border-color:var(--accent2)}
+.card.root{border:2.5px solid var(--accent2);background:#f3f6ea}
+.couple{display:inline-flex;gap:.45rem;align-items:stretch;flex-wrap:nowrap}
+.plus{align-self:center;color:var(--muted);font-weight:700}
+.note{font-size:.78rem;color:var(--muted);font-style:italic;margin:.2rem 0 .4rem .4rem;max-width:20rem}
+@media print{
+  header .controls{display:none}
+  body{display:block;background:#fff}
+  #viewport{overflow:visible;position:static}
+  #canvas{position:static;transform:none!important;padding:.5rem;flex-wrap:wrap}
+  @page{size:landscape;margin:.4in}
+}
+
+/* collapsible top text blocks (Ed, Dec 27 2026): tree visible first */
+details.toptext{border-bottom:1px solid var(--line);background:#fffdf7}
+details.toptext>summary{cursor:pointer;padding:.6rem 1rem;font-weight:600;color:var(--accent);list-style:none;-webkit-tap-highlight-color:transparent}
+details.toptext>summary::-webkit-details-marker{display:none}
+details.toptext>summary::before{content:"\25B8  "}
+details.toptext[open]>summary::before{content:"\25BE  "}
+details.toptext>summary:hover{text-decoration:underline}
+details.toptext p.legend{display:block;padding:0 1rem .6rem;margin:0}
+details.toptext>section{margin:0}
+.hero details.toptext{border:0;background:transparent;max-width:46rem;margin:.4rem auto 0}
+.hero details.toptext>summary{text-align:center}
+main details.toptext{border:1px solid var(--line);border-radius:.6rem;margin:1.2rem 0}
+main details.toptext>section{padding:0 1rem .6rem}
+@media print{details.toptext>summary{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Graham &amp; Nelson</h1>
+  <span class="spacer"></span>
+  <span class="controls">
+    <button id="fit" type="button">Fit whole tree</button>
+    <button id="print" type="button">Print / Save PDF</button>
+    <a href="index.html">Full family history</a>
+    <a href="tree.html"><strong>Tree only</strong></a>
+    <a href="family.html"><strong>Entire family tree</strong></a>
+    <a href="documents.html"><strong>Documents</strong></a>
+  </span>
+</header>
+<details class="toptext"><summary>About this focused tree — tap to open</summary>
+<p class="legend">Just the Graham line and the Nelson line, as Ed asked Jan. 1, 2027 · Dashed = Probable or Still a mystery · Living relatives by name only, no dates or towns · Drag to pan, pinch or scroll to zoom</p>
+<section style="padding:.7rem 1rem;border-bottom:1px solid var(--line);background:#fffdf7">
+  <h2 style="font-size:1rem;margin:0 0 .35rem;color:var(--accent)">How the two lines meet</h2>
+  <p style="margin:.25rem 0;font-size:.9rem;line-height:1.45"><strong>John Bernard Graham</strong> (Probable 1918–1998), son of Frederick Waldo Graham, married <strong>Dorothy Bertha Nelson</strong> (1918–1987, Confirmed). Their children were James Richard Graham, John Michael “Mike” Graham, and Marcia Elaine (Graham) Maxwell — Confirmed by the 1950 San Diego census household and Mike's obituary. Mike is Seth Edward Graham's father; Aybrahm Travis Graham and Jaxyn Graham are the co-roots.</p>
+  <p style="margin:.25rem 0;font-size:.9rem;line-height:1.45"><strong>Evidence stamps:</strong> Confirmed = named in a record or Ed-confirmed · Probable / Probable-strong = strong match, one record short · Ed remembers = family memory · Still a mystery = not yet found. Spouses who married into the Graham/Nelson lines are named where they parent the next generation; their own families are on the <a href="family.html">entire family tree</a>, not here.</p>
+  <p style="margin:.25rem 0;font-size:.9rem;line-height:1.45"><strong>Open questions:</strong> Frederick Waldo Graham's spouse, death and burial (Still a mystery — a 1967 death year is not established); John Bernard Graham's exact dates (Probable); Clarence Nelson's identity and whether Dorothy's mother Lucy was née Bub (Probable / Still a mystery); Thomas Graham, Frederick Alan's son Ed remembers, unlocated in records.</p>
+</section>
+</details>
+<div id="viewport"><div id="canvas"></div></div>
+<script>
+
+"use strict";
+function c(name,rel,dates,stamp){return{name,rel,dates:dates||"",stamp:stamp||"confirmed"};}
+function couple(a,b,children,note){return{couple:[a,b],children:children||[],note:note||""};}
+function single(a,children,note){return{couple:[a],children:children||[],note:note||""};}
+
+const BRANCHES=[
+{title:"Graham — Ireland c.1792 to Aybrahm & Jaxyn",roots:[
+ couple(c("William Graham","5× great-grandfather — Ireland, arrived c.1792; died eastern PA","Dates unknown — Probable","probable"),
+        c("Mary (Ewart) Graham","5× great-grandmother — Ireland, arrived c.1792; later remarried, to Mercer c.1796","Dates unknown — Probable","probable"),[
+  couple(c("James Graham","4× great-grandfather","Died 1828, Mercer Co., PA — Probable","probable"),
+        c("Jane (Patterson) Graham","4× great-grandmother","Dates unknown — Probable","probable"),[
+   couple(c("William J. Graham","3× great-grandfather","1827–1897, Mercer Co., PA — Probable","probable"),
+          c("Lavina Jane (Kelty) Graham","3× great-grandmother","1837–1924 — Probable","probable"),[
+    couple(c("John Calvin Graham","2× great-grandfather","24 Oct. 1857, Mercer, PA – 13 Feb. 1951; buried New Castle, PA — Probable-strong","probable"),
+           c("Ceccelia Jane (Newberry) Graham","2× great-grandmother — m. 1882, Mercer","1858–1940 — Probable-strong","probable"),[
+     single(c("Montrose Ray Graham","John Calvin & Ceccelia's son","1883–1908 — Probable","probable")),
+     single(c("William Clyde Graham","John Calvin & Ceccelia's son","1884–1958 — Probable-strong","probable")),
+     couple(c("Frederick Waldo Graham","Great-grandfather","b. 1886 — spouse, death & burial Still a mystery; son of John Calvin & Ceccelia Probable-strong","unknown"),
+            c("? Graham","Great-grandmother","Name unknown — Still a mystery","unknown"),[
+      couple(c("John Bernard Graham","Grandfather","Probable: 4 Dec. 1918 – 21 Jan. 1998 — Probable","probable"),
+             c("Dorothy Bertha (Nelson) Graham","Grandmother — see Nelson branch","5 June 1918, PA – 26 July 1987, San Diego Co., CA — Confirmed"),[
+        single(c("James Richard Graham","Uncle — “The Llama Man”; Mike's only brother (Ed-confirmed)","Probable b. 19 June 1938, PA – 13 Dec. 2006, Mexico — Probable birth, Confirmed death","probable"),[
+          couple(c("Hans Corey Graham","James Richard's son — Confirmed, Ed-confirmed","","living"),
+                 c("Brenda Graham","Hans's wife — Confirmed, Ed-confirmed","","living"),[
+            single(c("Amanda Graham","Hans & Brenda's daughter — Confirmed, Ed-confirmed","","living"))
+          ]),
+          single(c("Carrie Lynn Graham","James Richard's daughter — Confirmed, Ed-confirmed","","living")),
+          single(c("Sheri Lynn Graham","James Richard's daughter — Confirmed, Ed-confirmed","","living")),
+          single(c("Gay Lynn Graham","James Richard's daughter — Confirmed, Ed-confirmed","","living"))
+        ]),
+        single(c("John Michael “Mike” Graham","Father — retired San Diego park supervisor","23 June 1944, San Diego, CA – 25 May 2018, Manhattan, KS — Confirmed"),[
+          single(c("Larue Stamp","Mike's child","","living")),
+          single(c("Wendy Graham","Mike's child","","living")),
+          single(c("Johnny Graham","Mike's child — Seth Edward's brother — Confirmed, Ed-confirmed","","living"),[
+            single(c("Emily Graham","Johnny Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("Randi Graham","Johnny Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("Amber Graham","Johnny Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("Ashley Graham","Johnny Graham's child — Confirmed, Ed-confirmed","","living"))
+          ]),
+          couple(c("Jim Graham","Mike's child — Seth Edward's brother — Confirmed, Ed-confirmed","","living"),
+                 c("Kathy Graham","Jim's wife — Confirmed, Ed-confirmed","","living"),[
+            single(c("Jimmy Graham","Jim & Kathy Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("John Graham","Jim & Kathy Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("Patience Graham","Jim & Kathy Graham's child — Confirmed, Ed-confirmed","","living"))
+          ]),
+          couple(c("Tim “Shannon” Graham","Mike's child — Seth Edward's brother — Confirmed, Ed-confirmed","","living"),
+                 c("Mari Knorr Graham","Shannon's wife — Confirmed, Ed-confirmed","","living"),[
+            single(c("Micah Graham","Shannon & Mari Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("David Graham","Shannon & Mari Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("Tim Graham","Shannon & Mari Graham's child — Confirmed, Ed-confirmed","","living")),
+            single(c("Tiffany Goran","Shannon Graham's daughter — Confirmed, Ed-confirmed","","living"))
+          ]),
+          single(c("Seth Edward Graham","Mike's son — Father","","living"),[
+            single(c("Aybrahm Travis Graham","Son — co-root","","root")),
+            single(c("Jaxyn Graham","Son — co-root","","root"))
+          ],"Aybrahm and Jaxyn stand together as co-roots of this tree. Living relatives are name-only.")
+        ],"Mike's children share Mike as father; their mothers are not charted on this Graham + Nelson page."),
+        single(c("Marcia Elaine (Graham) Maxwell","Aunt","1947–2025 — Confirmed"),[
+          single(c("Brenda Dawn Morgan","Marcia's daughter","1964–2014 — Confirmed")),
+          single(c("Jaymie Thomas","Marcia's daughter","","living")),
+          single(c("Charles Allen","Marcia's son","","living"))
+        ])
+      ],"1950 census, San Diego: John B. & Dorothy B. Graham with James R., John M. (Mike) and Marcia E. — Confirmed household."),
+      couple(c("Frederick Alan Graham","Great-uncle — John Bernard's brother; WWII U.S. Navy S2/C","1916–1968 — Confirmed"),
+             c("Ruby Mae (Ferguson) Graham","Great-aunt by marriage","1917–1999 — Confirmed"),[
+        single(c("Thomas Graham","Frederick's son — Ed remembers","Dates unknown — Still a mystery","unknown")),
+        single(c("Beverly (Graham) Zilio","Frederick & Ruby's daughter","Died before 2023 — Confirmed")),
+        couple(c("Don Allan Graham","Frederick & Ruby's son","1943–2023 — Confirmed"),
+               c("Darlene “Dolli” (Denham) Graham","Don Allan's wife","1946–2025 — Confirmed, obituary"),[
+          couple(c("Dean Graham","Don Allan & Darlene Graham's son — Confirmed, obituary","","living"),
+                 c("Cindy Graham","Dean's wife — Confirmed, obituary","","living")),
+          single(c("Damian Graham","Don Allan & Darlene Graham's son","Died before 2023 — Confirmed, obituary"))
+        ]),
+        couple(c("Elaine Graham Jury","Frederick & Ruby's daughter — Probable identity match","","living"),
+               c("Theodore John “Ted” Jury","Elaine's Probable husband","","living"),[
+          single(c("Matthew Jury","Elaine & Ted's Probable son","","living")),
+          single(c("Andrew Jury","Elaine & Ted's Probable son","","living"))
+        ],"Probable-strong: Don's obituary names sister Elaine Jury; no primary record yet ties the matched Elaine to Frederick & Ruby.")
+      ],"1950 census, Conneaut Twp.: Frederick, Ruby, Beverly, Don and Elaine — Ed-confirmed household.")
+     ]),
+     single(c("Major John Graham","John Calvin & Ceccelia's son","1887–1968 — Probable-strong","probable")),
+     single(c("Livana Jean Graham","John Calvin & Ceccelia's daughter","1888–1988 — Probable-strong","probable")),
+     single(c("Mary Helen Graham","John Calvin & Ceccelia's daughter","1890–1930 — Probable-strong","probable")),
+     single(c("Elizabeth Kelty Graham","John Calvin & Ceccelia's daughter","1893–1983 — Probable-strong","probable")),
+     single(c("Andrew Newberry Graham","John Calvin & Ceccelia's son","1896–1977 — Probable","probable")),
+     single(c("Victor Dewey Graham","John Calvin & Ceccelia's son","b. 1898 — Probable candidate d. Dec. 1972, not merged as certain","probable"))
+    ]),
+    single(c("Emma K. (Graham) Hughes","William J. & Lavina's daughter","1860–1938 — Probable-strong","probable")),
+    single(c("Mary Jane Graham","William J. & Lavina's daughter","1867–1949 — Probable-strong","probable")),
+    single(c("Claire Nancy Graham","William J. & Lavina's daughter","1870–1957 — Probable-strong","probable")),
+    single(c("Lewis Kelty Graham","William J. & Lavina's son","1873–1953 — Probable-strong","probable")),
+    single(c("Jeanette Graham","William J. & Lavina's daughter","1875–1969 — Probable-strong","probable"))
+   ])
+  ])
+ ],"Graham surname history is history of the name only — not proof of direct descent from William de Graham or Clan Graham. This line is documented back to William Graham & Mary Ewart, Ireland c.1792 (Probable).")
+]},
+{title:"Nelson — Dorothy Bertha Nelson's family",roots:[
+ couple(c("Clarence Nelson","Great-grandfather — Dorothy's Probable father","Born about 1892, Crawford Co., PA — Probable","probable"),
+        c("Lucy (Bub?) Nelson","Great-grandmother — Dorothy's Probable mother; maiden name Bub unconfirmed","Born about 1898 — Probable","probable"),[
+  couple(c("Dorothy Bertha (Nelson) Graham","Grandmother — wife of John Bernard Graham, see Graham branch","5 June 1918, PA – 26 July 1987, San Diego Co., CA — Confirmed; CA death record: father Nelson, mother née Bub"),
+         c("John Bernard Graham","Grandfather — see Graham branch","Probable: 1918–1998 — Probable","probable"),[
+    single(c("James Richard Graham","Dorothy & John Bernard's son","Probable 1938–2006","probable")),
+    single(c("John Michael “Mike” Graham","Dorothy & John Bernard's son","1944–2018 — Confirmed")),
+    single(c("Marcia Elaine (Graham) Maxwell","Dorothy & John Bernard's daughter","1947–2025 — Confirmed"))
+  ]),
+  single(c("Marcia Nelson","Probably Dorothy's sister","Born about 1921 — Probable","probable")),
+  single(c("James Nelson","Probably Dorothy's brother","Dates unknown — Still a mystery","unknown"))
+ ],"Still a mystery: Clarence Nelson's exact identity/dates and whether Lucy was née Bub. Dorothy's death record gives father Nelson and mother née Bub; Clarence of Crawford County is the Probable father. What would settle it: Dorothy's 1918 PA birth record or Clarence/Lucy's marriage/death records.")
+]}
+];
+
+function cardEl(p){
+  const d=document.createElement("div");
+  d.className="card"+(p.stamp==="living"?" living":"")+(p.stamp==="root"?" root living":"")+
+    ((p.stamp==="probable"||p.stamp==="unknown")?" "+p.stamp:"");
+  d.innerHTML='<div class="rel"></div><div class="name"></div>'+(p.dates?'<div class="dates"></div>':"");
+  d.querySelector(".rel").textContent=p.rel;
+  d.querySelector(".name").textContent=p.name;
+  if(p.dates)d.querySelector(".dates").textContent=p.dates;
+  return d;
+}
+function nodeEl(n){
+  const li=document.createElement("li");
+  const wrap=document.createElement("span");wrap.className="couple";
+  n.couple.forEach((p,i)=>{
+    if(i){const plus=document.createElement("span");plus.className="plus";plus.textContent="+";wrap.appendChild(plus);}
+    wrap.appendChild(cardEl(p));
+  });
+  li.appendChild(wrap);
+  if(n.note){const note=document.createElement("div");note.className="note";note.textContent=n.note;li.appendChild(note);}
+  if(n.children.length){
+    const ul=document.createElement("ul");
+    n.children.forEach(ch=>ul.appendChild(nodeEl(ch)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+const canvas=document.getElementById("canvas");
+BRANCHES.forEach(b=>{
+  const sec=document.createElement("section");sec.className="branch";
+  const h=document.createElement("h2");h.textContent=b.title;sec.appendChild(h);
+  const ul=document.createElement("ul");ul.className="tree";
+  b.roots.forEach(r=>ul.appendChild(nodeEl(r)));
+  sec.appendChild(ul);canvas.appendChild(sec);
+});
+
+/* pan / zoom */
+const vp=document.getElementById("viewport"),cv=canvas;
+let scale=1,tx=0,ty=0;
+function apply(){cv.style.transform="translate("+tx+"px,"+ty+"px) scale("+scale+")";}
+function fit(){
+  const w=cv.scrollWidth,h=cv.scrollHeight,vw=vp.clientWidth,vh=vp.clientHeight;
+  scale=Math.min(vw/w,vh/h,1);tx=Math.max(0,(vw-w*scale)/2);ty=0;apply();
+}
+document.getElementById("fit").addEventListener("click",fit);
+document.getElementById("print").addEventListener("click",()=>window.print());
+let drag=null;
+vp.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,tx,ty};vp.setPointerCapture(e.pointerId);});
+vp.addEventListener("pointermove",e=>{if(!drag)return;tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;apply();});
+vp.addEventListener("pointerup",()=>drag=null);
+vp.addEventListener("wheel",e=>{e.preventDefault();
+  const f=e.deltaY<0?1.1:0.9,ns=Math.min(3,Math.max(.1,scale*f));
+  const r=vp.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;apply();
+},{passive:false});
+let pinch=null;
+vp.addEventListener("touchmove",e=>{
+  if(e.touches.length===2){e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pinch){scale=Math.min(3,Math.max(.1,scale*d/pinch));apply();}
+    pinch=d;}
+},{passive:false});
+vp.addEventListener("touchend",()=>pinch=null);
+window.addEventListener("resize",fit);
+fit();
+</script>
+</body>
+</html>
